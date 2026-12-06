@@ -18,6 +18,9 @@ Sayfa **firmanın kullanacağı** sayfadır. Proje sahibinin (Bensu) e-posta gö
   - `A` — alıcılar ve bayiler (telefon, e-posta, web, adres, kaynak)
   - `REH` — ülke rehberi metinleri
   - `DEF` — ilk açılıştaki örnek firma ve hazır sektör/ürün listeleri
+  - `PROFIL` — firmaya özel bağlantılar (`index.html#tornado` gibi); `bayiArar: true` olan firmada traktör/tarım makinesi satan bayi ve distribütörler "Bayi adayı" olarak öne çıkar
+  - `URUN_CEV`, `MSG` — tanışma mesajının ürün çevirileri ve dil şablonları (tr, ka, az, ar)
+- Eşleşmede "makine", "ekipman" gibi genel kelimeler (`GENEL`) tek başına sayılmaz.
 - Firma bilgileri tarayıcının `localStorage`'ında (`firsat-radari-v2` anahtarı) tutulur; sunucu yok.
 
 ## Kurallar (değiştirmeden önce oku)
