@@ -1,44 +1,40 @@
-# Fırsat Radarı — proje notları
+# Çukurova360 — proje notları
 
 ## Ne bu?
-Üretici firmaların (ilk hedef: Adana/Çukurova tarım makinesi üreticileri) kendi kullandığı bir demo sayfa.
-Firma; adını, şehrini, sektörünü, ürünlerini ve satmak istediği ülkeleri girer. Sayfa ona uyan:
-- açık kamu ihalelerini,
-- alıcısına makine aldıran destek/hibe programlarını,
-- iletişim bilgili özel ve kamu alıcıları (bayi, distribütör, ithalatçı)
-gösterir ve firmaya özel bir rapor üretir.
+Çukurova360, üretici firmalara (ilk hedef: Adana/Çukurova tarım makinesi üreticileri) ürünlerini satabilecekleri bayi ve alıcıları, açık devlet destek ve ihalelerini **harita üzerinde** gösteren, firmaya özel bir hizmet sayfasıdır. Her alıcı için alıcının dilinde hazır tanışma mesajı vardır.
 
 Sayfa **firmanın kullanacağı** sayfadır. Proje sahibinin (Bensu) e-posta gönderme ve müşteri takip kısmı bu sayfada YOK; ayrı tutulacak.
 
+İlk müşteri adayı: **Bull Tornado (Tornado Tarım Makineleri)**, Seyhan/Adana — benzinli ve dizel çapa makinesi üreticisi, Türkiye genelinde yeni bayi arıyor. Ücretsiz deneme: 8 Ocak 2027'ye kadar.
+
 ## Dosyalar
 - `index.html` — tüm sayfa tek dosyada (HTML + CSS + JS). Harici bağımlılık yok, sadece Google Fonts.
-- Veri, `index.html` içindeki son `<script>` bloğunun başındaki dizilerde:
-  - `T` — kamu ihaleleri (`tarih` = son teklif/ihale günü, `et` = eşleşme anahtar kelimeleri)
-  - `G` — destek/hibe programları (`bas`, `bit`; `bit: null` = süresi belirsiz, devam ediyor)
-  - `A` — alıcılar ve bayiler (telefon, e-posta, web, adres, kaynak)
-  - `REH` — ülke rehberi metinleri
-  - `DEF` — ilk açılıştaki örnek firma ve hazır sektör/ürün listeleri
-  - `PROFIL` — firmaya özel bağlantılar (`index.html#tornado` gibi); `bayiArar: true` olan firmada traktör/tarım makinesi satan bayi ve distribütörler "Bayi adayı" olarak öne çıkar
-  - `URUN_CEV`, `MSG` — tanışma mesajının ürün çevirileri ve dil şablonları (tr, ka, az, ar)
-- Eşleşmede "makine", "ekipman" gibi genel kelimeler (`GENEL`) tek başına sayılmaz.
-- Firma bilgileri tarayıcının `localStorage`'ında (`firsat-radari-v2` anahtarı) tutulur; sunucu yok.
+- Veri, son `<script>` bloğunun başında:
+  - `A` — alıcılar ve bayiler: `ad, ulke, bolge, tur, sehir, ne, marka, tel, mail, kaynak, ll:[boylam,enlem], dil` (dil: tr/ka/en/ar)
+  - `F` — firma profili (ad, şehir, fabrika konumu, ürünler)
+  - `HIBE` — açık destek programları; `son` = son başvuru (`null` = süresi belirsiz), `poly` = haritadaki bölge. Süresi geçen otomatik gizlenir.
+  - `MSG`, `URUN` — tanışma mesajı şablonları ve ürün çevirileri
+  - `LAND` — haritanın elle çizilmiş, yaklaşık ülke sınırları
+- Haritada birbirine yakın noktalar numaralı kümeye dönüşür; tıklayınca sağ panelde liste açılır.
+- Önceki tasarım ("Fırsat Radarı", form + kartlar) git geçmişinde duruyor (commit c47415c).
 
 ## Kurallar (değiştirmeden önce oku)
-1. **Uydurma veri yok.** Her ihale, program ve alıcı gerçek bir kaynaktan gelir ve `kaynak` alanında linki olur. Bulunamayan şey eklenmez; gerekirse "kayıt yok" mesajı gösterilir.
-2. **Tarihi geçen ilan gösterilmez.** `live()` fonksiyonu bugünden önceki ihaleleri ve bitmiş programları otomatik gizler. Yeni kayıt eklerken tarihleri `D(yıl, ay, gün)` ile yaz.
-3. **İletişim bilgileri** yalnızca firmaların herkese açık kurumsal bilgileri (site, rehber). Kişisel telefon/e-posta eklenmez.
-4. Örnek firma ("Örnek Tarım Makinaları") temsilidir; gerçek bir firma adıyla örnek yapılmaz.
-5. Arayüz dili Türkçe. Yabancı ilanlar Türkçe özetlenir, asıl metin linki korunur.
+1. **Uydurma veri yok.** Her alıcı ve program gerçek bir kaynaktan gelir ve `kaynak` alanında linki olur. Bulunamayan şey eklenmez.
+2. **Tarihi geçen fırsat gösterilmez.** Yeni hibe/ihale eklerken son tarihi `new Date(yıl, ay-1, gün, saat, dk)` ile yaz.
+3. **İletişim bilgileri** yalnızca firmaların herkese açık kurumsal bilgileri (site, üretici bayi listesi, rehber). Kişisel telefon/e-posta eklenmez.
+4. Firmanın ürününün bir hibeye uyup uymadığı doğrulanmadıysa "uyar" denmez, "kontrol edilmeli" denir.
+5. Arayüz dili Türkçe. Yabancı dildeki mesajlar otomatik çeviridir; sayfada bu not korunur.
 6. **Büyük değişikliklerden önce sor:** tasarımı baştan kurmak, sayfayı bölmek, veri yapısını değiştirmek gibi işler için önce Bensu'dan onay al.
 
 ## Kapsam (Aralık 2026)
 - Ülkeler: Türkiye, Gürcistan, Azerbaycan, Irak
-- Sektörler: Tarım makineleri, İş ve belediye makineleri, Gıda paketleme (firma kendi sektörünü ekleyebilir)
+- Bayiler: Başak Traktör, Tümosan, New Holland bayileri (Çukurova, Hatay, Gaziantep, Kahramanmaraş, Konya); Tiflis'te 6, Erbil bölgesinde 2 firma
 
 ## Sıradaki işler
-- Türkiye'deki özel alıcılar (bayiler, kooperatifler) — kaynaklı iletişim bilgisiyle
-- Haftalık güncelleme: Resmi Gazete ilan bölümü, ilan.gov.tr makine alımları, EKAP, UNGM (Irak), etender.gov.az, tenders.procurement.gov.ge ve rda.gov.ge taranıp `T`/`G` güncellenir, süresi geçenler zaten gizlenir
-- Gerçek sürümde firma verisinin ortak bir yerde saklanması (şu an sadece tarayıcıda)
+1. **Veritabanı ve giriş (Supabase):** alıcılar ve fırsatlar veritabanından gelsin; her firmaya şifreli giriş; deneme süresi bitince erişim kapansın; mesaj/cevap takibi. Bensu'nun onayı ve Supabase hesabı gerekli.
+2. **Haftalık güncelleme:** Resmi Gazete ilan bölümü, ilan.gov.tr makine alımları, EKAP, UNGM (Irak), etender.gov.az, tenders.procurement.gov.ge ve rda.gov.ge taranır; yeni kayıtlar eklenir.
+3. Birden fazla firma için sayfa (her firmaya ayrı profil ve link).
+4. Kendi alan adı (ör. cukurova360.com) ve kurumsal e-posta.
 
 ## Yayınlama
-GitHub Pages: repo ayarlarında Pages → "Deploy from a branch" → `main` / root. `index.html` doğrudan çalışır.
+GitHub Pages: repo ayarlarında Pages → "Deploy from a branch" → `main` / root. Push edilen değişiklik birkaç dakika içinde aynı linkte yayına çıkar.

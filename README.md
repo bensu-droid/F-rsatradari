@@ -1,6 +1,6 @@
-# Fırsat Radarı (demo)
+# Çukurova360
 
-Üretici firmalar için açık ihaleleri, destek programlarını ve iletişim bilgili alıcıları ürüne ve ülkeye göre eşleştiren tek sayfalık demo.
+Üretici firmalara ürünlerini satabilecekleri bayi ve alıcıları, açık devlet destek ve ihalelerini harita üzerinde gösteren, firmaya özel hizmet sayfası. Her alıcı için alıcının dilinde hazır tanışma mesajı içerir.
 
 ## Çalıştırma
 `index.html` dosyasını tarayıcıda açmak yeterli. Kurulum gerekmez.
@@ -9,6 +9,8 @@
 Proje kuralları ve veri yapısı `CLAUDE.md` dosyasında. Claude Code bu dosyayı otomatik okur.
 
 Örnek istekler:
-- "Gürcistan için yeni açılan ihaleleri bul ve T dizisine ekle"
-- "Türkiye'deki tarım makinesi bayilerini kaynaklı iletişim bilgisiyle A dizisine ekle"
-- "Mobilya sektörü için örnek ürün listesi ekle"
+- "Bu haftanın yeni ihale ve destek programlarını tara, uygun olanları HIBE dizisine ekle"
+- "Mersin'deki tarım makinesi bayilerini kaynaklı iletişim bilgileriyle A dizisine ekle"
+- "Supabase ile veritabanı ve firma girişi kurmak için plan çıkar"
+
+Hazırlayan: Bensu Hayırkuş

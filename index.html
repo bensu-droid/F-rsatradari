@@ -3,403 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fırsat Radarı Demo</title>
+<title>Çukurova360 · Bull Tornado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a tool a factory owner uses on their own
-   IDEA a farm season calendar: the year as a field, opportunities as crop rows
-   PICTURE 2026 season band, the firm's matches lit, others faded, "bugün" marker
-   COLOUR white ground, field green #1d4a2a band, wheat #f0b72f accent, leaf green for matches
-   TYPE Archivo 800 display + Inter text
-   LAYOUT green title band; firm profile panel left, market switch + calendar + tabs right; stacks on phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a12);--ink:light-dark(#14201a,#e8efe9);--mute:light-dark(#55625a,#9fb0a4);--green:light-dark(#1d4a2a,#16351f);--leaf:light-dark(#2f7a45,#5fbf7c);--wheat:#f0b72f;--soil:light-dark(#8a5a2b,#d29a5f);--line:light-dark(#dfe6e0,#26382b);--panel:light-dark(#f4f7f2,#15241a)}
+/* VOICE work tool for a factory owner, confident and calm
+   IDEA a trade-route chart: the firm's home in Adana, buyers lit up across the region
+   PICTURE large dark map of Türkiye, Georgia, Azerbaijan, Iraq; pulsing buyer dots, hibe zone glow
+   COLOUR deep field green map, wheat for buyers, coral for "sen", light page below
+   TYPE Archivo 800 + Inter
+   LAYOUT slim top bar; map with side panel on laptop, stacked on phone; region lists below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1711);--ink:light-dark(#13201a,#e8efe9);--mute:light-dark(#56635b,#9fb0a4);--line:light-dark(#e1e8e2,#25362b);--panel:light-dark(#f3f6f1,#142219);--leaf:light-dark(#2f7a45,#63c381);--wheat:#f2b630;--coral:#ff7a59;--sea:#0b2216;--land:#1d4a2a;--land2:#173a22}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
 .note{font-size:13px;color:var(--mute)}
-button,input,select{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--green);color:#fff}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
-.top h1{font-size:clamp(30px,4.6vw,48px);font-weight:800}
-.top p{margin:12px 0 0;color:#d7e6da;max-width:60ch}
-.brand{font-weight:700;font-family:Archivo;color:var(--wheat);margin-bottom:12px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px}
-.kpi b{display:block;font:800 clamp(26px,3.4vw,36px) Archivo;color:var(--wheat)}
-.kpi span{font-size:13px;color:#d7e6da}
-@media(max-width:760px){.top .wrap{grid-template-columns:1fr}}
+.hero{background:var(--sea);color:#eaf2ec}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);max-width:1360px;margin:0 auto}
+.logo{font:800 20px Archivo;letter-spacing:-.02em;color:#fff;display:flex;align-items:center;gap:9px}
+.logo i{width:22px;height:22px;border-radius:50%;border:3px solid var(--wheat);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--wheat)}
+.logo span{color:var(--wheat)}
+.for{font-size:14px;color:#b9cdbf}
+.for b{color:#fff}
+.head{max-width:1360px;margin:0 auto;padding:6px max(4vw,16px) 0}
+.head h1{font-size:clamp(28px,4.2vw,46px);color:#fff;max-width:22ch;text-wrap:balance}
+.head p{margin:8px 0 0;color:#b9cdbf;max-width:62ch}
+.stage{max-width:1360px;margin:0 auto;padding:18px max(4vw,16px) 26px;display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:18px}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+.mapbox{position:relative;border-radius:16px;overflow:hidden;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 90% at 40% 40%,#0c2a3a,#06141c);border:1px solid #1f3d2a;min-height:440px}
+.fig{position:relative;aspect-ratio:16/10.5;min-height:380px;max-height:600px}@media(max-width:620px){.fig{aspect-ratio:auto;height:470px}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.chips{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;right:12px}
+.chip{min-height:38px;padding:6px 13px;border-radius:99px;border:1px solid #2f5a3e;background:rgba(8,26,16,.82);color:#d6e4da;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--wheat);border-color:var(--wheat);color:#2a1d00}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#b9cdbf;z-index:2;background:rgba(8,26,16,.78);padding:6px 10px;border-radius:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#13201a;font-size:13px;font-weight:600;padding:5px 9px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.35);transform:translate(-50%,-130%);white-space:nowrap;opacity:0;transition:opacity .12s;z-index:3}
+.dot{cursor:pointer}
+.dot .halo{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.dot.sel circle.core{stroke:#fff;stroke-width:3}
+
 </style>
-<header class="band top">
-  <div class="wrap">
-    <div>
-      <div class="brand">● Fırsat Radarı</div>
-      <h1 id="title">Firmanız için açılan ihale ve hibe fırsatları</h1>
-      <p>Firmanızı, ürünlerinizi ve satmak istediğiniz ülkeleri girin. Türkiye'de ve yurt dışında açılan kamu ihaleleri ile alıcınıza makine aldıran destek programları ürünlerinize göre eşleşsin.</p>
+<header class="hero">
+  <div class="bar">
+    <div class="logo"><i aria-hidden="true"></i>Çukurova<span>360</span></div>
+    <div class="for">Firmaya özel fırsat haritası · <b>Bull Tornado (Tornado Tarım Makineleri)</b> · <span id="today"></span> · <span style="color:var(--wheat)">Ücretsiz deneme: 8 Ocak 2027'ye kadar</span></div>
+  </div>
+  <div class="head">
+    <h1>Çapa makinelerinizi satabilecek 31 bayi, 4 ülkede haritada</h1>
+    <p>Adana'daki fabrikanızdan Konya'ya, Tiflis'e ve Erbil'e: her nokta iletişim bilgisi ve hazır tanışma mesajı olan bir alıcı. Yeşil alanlar şu an açık devlet destekleri.</p>
+  </div>
+  <div class="stage">
+    <div class="mapbox">
+      <div class="chips" role="group" aria-label="Haritayı süz">
+        <button class="chip" data-f="hepsi" aria-pressed="true">Hepsi</button>
+        <button class="chip" data-f="Türkiye" aria-pressed="false">Türkiye</button>
+        <button class="chip" data-f="Gürcistan" aria-pressed="false">Gürcistan</button>
+        <button class="chip" data-f="Irak" aria-pressed="false">Irak</button>
+      </div>
+      <div class="fig" id="fig"><svg id="map" role="img" aria-label="Bayi ve fırsat haritası"></svg></div>
+      <div class="tip" id="tip"></div>
+      <div class="legend"><span><i style="background:var(--coral)"></i>Fabrikanız</span><span><i style="background:var(--wheat)"></i>Bayi adayı</span><span><i style="background:#5fd08a;opacity:.6"></i>Açık destek bölgesi</span></div>
     </div>
-    <div class="kpis">
-      <div class="kpi"><b id="kT">0</b><span>açık ilan ve program</span></div>
-      <div class="kpi"><b id="kG">0</b><span>iletişim bilgili alıcı</span></div>
-      <div class="kpi"><b id="kC">0</b><span>hedef pazar</span></div>
-    </div>
+
+<style>
+.side{display:flex;flex-direction:column;gap:12px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.k{background:#10291b;border:1px solid #23452f;border-radius:12px;padding:10px}
+.k b{display:block;font:800 clamp(24px,2.6vw,30px) Archivo;color:var(--wheat);line-height:1.1;white-space:nowrap}
+.k span{font-size:12.5px;color:#b9cdbf;line-height:1.3;display:block}
+.pc{background:#f7faf6;color:#13201a;border-radius:14px;padding:16px;flex:1}
+.pc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.t{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:#e6eee7;color:#46554b}
+.t.hot{background:#ffe9b0;color:#6b4b00}.t.c{background:#ffe2d9;color:#a4381c}.t.g{background:#d9efe0;color:#24653a}
+.pc h3{font-size:21px;margin-bottom:6px}
+.pc p{margin:6px 0;font-size:15px}
+.pc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0;font-size:14px}
+.pc dt{color:#56635b;font-weight:600}.pc dd{margin:0;overflow-wrap:anywhere}
+.pc a{color:#24653a}
+.cd{display:flex;gap:8px;margin:10px 0}
+.cd div{background:#13201a;color:#fff;border-radius:10px;padding:8px 10px;text-align:center;min-width:64px}
+.cd b{display:block;font:800 26px Archivo;color:var(--wheat);line-height:1}
+.cd span{font-size:11.5px;color:#b9cdbf}
+.btn{min-height:44px;padding:9px 16px;border-radius:11px;border:0;background:var(--wheat);color:#2a1d00;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;border:1px solid #c7d3ca;color:#13201a}
+.pi{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #dfe6e0;background:none;padding:9px 2px;color:#13201a;min-height:44px}.pi b{display:block;font-size:14.5px}.pi span{font-size:13px;color:#56635b}.pi:hover{background:#eef4ef}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+</style>
+    <aside class="side" aria-live="polite">
+      <div class="kp">
+        <div class="k"><b>23</b><span>Türkiye'de bayi adayı</span></div>
+        <div class="k"><b>8</b><span>yurt dışı bayi ve distribütör</span></div>
+        <div class="k"><b id="kday">15</b><span>gün kaldı: %90 hibe</span></div>
+      </div>
+      <div class="pc" id="panel"></div>
+    </aside>
   </div>
 </header>
 
 <style>
-.main .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:860px){.main .wrap{grid-template-columns:1fr}}
-.prof{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px}
-.prof h2{font-size:20px;margin-bottom:12px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-label,.lbl{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
-input,select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
-input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
-.row input,.row select{flex:1 1 140px;width:auto}
-.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
-.btn.lnk{border:0;background:none;color:var(--mute);padding:8px 0;min-height:auto;text-decoration:underline}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}
-.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:600}
-.chip.c[aria-pressed=true]{background:var(--soil);border-color:var(--soil)}
-.hint{font-size:13px;color:var(--mute);margin-top:6px}
-.saved{font-size:13px;color:var(--leaf);min-height:20px;margin-top:10px}
+.band{padding:clamp(28px,4vw,52px) max(4vw,16px)}
+.wrap{max-width:1360px;margin:0 auto}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:end;margin-bottom:18px}
+.lead h2{font-size:clamp(24px,3vw,32px)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.grp{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.grp h3{font-size:17px;padding:12px 14px;background:var(--panel);display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}
+.grp h3 span{font:600 13px Inter;color:var(--mute)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:11px 14px;border-bottom:1px solid var(--line);align-items:center}
+.it:last-child{border-bottom:0}
+.it b{font-size:14.5px;line-height:1.3}
+.it small{display:block;color:var(--mute);font-size:13px}
+.it .act{display:flex;gap:6px}
+.sm{min-height:40px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:13.5px;font-weight:600}
+.sm.y{background:var(--wheat);border-color:var(--wheat);color:#2a1d00}
+.it.on{background:color-mix(in srgb,var(--wheat) 16%,var(--bg))}
 </style>
-<section class="band main">
+<main class="band">
   <div class="wrap">
-    <aside class="prof" aria-label="Firma bilgileri">
-      <h2>Firmanız</h2>
-      <label for="firmSel">Kayıtlı firmalar</label>
-      <div class="row"><select id="firmSel"></select><button class="btn" id="newFirm">Firma ekle</button></div>
-      <label for="fAd">Firma adı</label>
-      <input id="fAd" placeholder="Firma adını yazın" autocomplete="organization">
-      <label for="fSehir">Şehir</label>
-      <input id="fSehir" placeholder="Örn. Adana">
-      <label for="fSektor">Sektör</label>
-      <select id="fSektor"></select>
-      <div class="row" style="margin-top:8px"><input id="newSek" placeholder="Yeni sektör adı"><button class="btn" id="addSek">Sektör ekle</button></div>
-      <span class="lbl">Ürünleriniz</span>
-      <div class="chips" id="chips"></div>
-      <div class="row" style="margin-top:10px"><input id="newUrun" placeholder="Listede olmayan ürün"><button class="btn" id="addUrun">Ürün ekle</button></div>
-      <div class="hint">Ürün adları ihale ve destek metinlerinde aranır. "Pulluk", "sera", "pompa" gibi kısa kelimeler en iyi sonucu verir.</div>
-      <span class="lbl">Satmak istediğiniz ülkeler</span>
-      <div class="chips" id="pazar"></div>
-      <div class="hint">Şu an Türkiye, Gürcistan, Azerbaycan ve Irak taranıyor.</div>
-      <div class="saved" id="saved"></div>
-      <button class="btn lnk" id="delFirm">Bu firmayı sil</button>
-    </aside>
-
-    <div>
-<style>
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 14px}
-.seg button{min-height:44px;padding:8px 16px;border:0;background:var(--bg);color:var(--mute);font-weight:600;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--green);color:#fff}
-.cal-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-.cal{position:relative;min-width:640px;padding-bottom:10px;background:var(--bg)}
-.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
-.months span{padding:8px 6px;border-left:1px solid var(--line)}
-.months span:first-child{border-left:0}
-.lane{position:relative;margin-top:8px}
-.lane>em{position:absolute;left:8px;top:-2px;font-style:normal;font-size:13px;font-weight:600;color:var(--mute)}
-.bar{position:absolute;height:30px;border-radius:6px;font-size:13px;font-weight:600;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:0;text-align:left}
-.bar.g{background:var(--leaf);color:#fff}
-.bar.t{background:var(--wheat);color:#2a1d00}
-.bar.off{opacity:.28}
-.today{position:absolute;top:0;bottom:0;width:2px;background:#d6452b}
-.today i{position:absolute;top:6px;right:6px;font-style:normal;font-size:12px;font-weight:700;color:#d6452b;white-space:nowrap}
-.legend{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 0}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-</style>
-      <h2 style="font-size:22px">Önümüzdeki 12 ay</h2>
-      <div class="seg" role="group" aria-label="Pazar"><button data-m="hepsi" aria-pressed="true">Hepsi</button><button data-m="ic" aria-pressed="false">Yurt içi</button><button data-m="dis" aria-pressed="false">Yurt dışı</button></div>
-      <div class="legend note"><span><i class="sw" style="background:var(--wheat)"></i>Kamu ihalesi</span><span><i class="sw" style="background:var(--leaf)"></i>Destek programı başvuru dönemi</span><span>Tarihi geçen ilanlar gösterilmez. Soluk olanlar size uymuyor.</span></div>
-      <div class="cal-scroll" style="margin-top:10px"><div class="cal" id="cal">
-        <div class="months" id="months"></div>
-        <div class="lane" id="laneT"></div>
-        <div class="lane" id="laneG"></div>
-      </div></div>
+    <div class="lead">
+      <h2>Bölge bölge bayi adayları</h2>
+      <p class="note">Satıra tıklayınca haritada yeri açılır. Bilgiler üreticilerin resmi bayi listeleri ve herkese açık rehberlerden alındı; aramadan önce güncelliğini kontrol edin.</p>
+    </div>
+    <div class="groups" id="groups"></div>
+  </div>
+</main>
 
 <style>
-.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:24px 0 16px}
-.tab{min-height:44px;padding:8px 14px;border:0;background:none;color:var(--mute);font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
-.tab[aria-selected=true]{color:var(--ink);border-color:var(--wheat)}
-.card{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
-.card.hit{border-color:var(--leaf);box-shadow:inset 4px 0 0 var(--leaf)}
-.card h4{margin:0 0 4px;font:700 17px Archivo}
-.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:6px 0}
-.meta b{color:var(--ink);font-weight:600}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--panel);color:var(--mute);margin:0 6px 6px 0}
-.tag.ok{background:color-mix(in srgb,var(--leaf) 18%,var(--bg));color:var(--leaf)}
-.tag.ul{background:color-mix(in srgb,var(--soil) 16%,var(--bg));color:var(--soil)}
-.tag.open{background:color-mix(in srgb,var(--wheat) 30%,var(--bg));color:light-dark(#6b4b00,#f0d48a)}
-.card p{margin:6px 0 0;font-size:15px}
-.card ul{margin:6px 0 0;padding-left:20px;font-size:15px}
-.card a{color:var(--leaf)}
-.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:6px 16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
-.ct span{overflow-wrap:anywhere}
-.ct b{display:block;font-size:12px;color:var(--mute);font-weight:600}
-.empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);margin-bottom:12px}
-.rep{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.rep-h{background:var(--green);color:#fff;padding:18px}
-.rep-h h3{font-size:24px}
-.rep-h div{color:#d7e6da;font-size:14px;margin-top:4px}
-.rep-b{padding:4px 18px 18px}
-.rep-b h4{font:700 17px Archivo;margin:18px 0 6px}
-.rep-b ol{margin:0;padding-left:20px}
-.rep-b li{margin-bottom:6px}
-.tag.aday{background:color-mix(in srgb,var(--wheat) 30%,var(--bg));color:light-dark(#6b4b00,#f0d48a)}
-.card.aday{border-color:var(--wheat);box-shadow:inset 4px 0 0 var(--wheat)}
-.msgbtn{margin-top:10px;min-height:40px}
-.msg{margin-top:10px;padding:12px;border-radius:10px;background:var(--panel)}
-.msg pre{margin:0 0 8px;white-space:pre-wrap;font:15px/1.5 inherit;font-family:inherit}
-.msg .tr{border-top:1px solid var(--line);padding-top:8px;color:var(--mute);font-size:14px}
-.msg .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.how{background:var(--panel);border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:16px}
+.st{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.st b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--wheat);color:#2a1d00;font:800 16px Archivo;margin-bottom:8px}
+.st h4{font-size:17px;margin-bottom:4px}
+.st p{margin:0;font-size:15px;color:var(--mute)}
+footer{padding:22px max(4vw,16px);border-top:1px solid var(--line)}
 </style>
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" id="tab-uyan" aria-selected="true">Size uyanlar</button>
-        <button class="tab" role="tab" id="tab-ihale" aria-selected="false">Açık ilanlar</button>
-        <button class="tab" role="tab" id="tab-hibe" aria-selected="false">Destek programları</button>
-        <button class="tab" role="tab" id="tab-alici" aria-selected="false">Alıcılar ve bayiler</button>
-        <button class="tab" role="tab" id="tab-rehber" aria-selected="false">Ülke rehberi</button>
-        <button class="tab" role="tab" id="tab-rapor" aria-selected="false">Raporum</button>
-      </div>
-      <div id="pane"></div>
+<section class="band how">
+  <div class="wrap">
+    <h2 style="font-size:clamp(24px,3vw,32px)">Çukurova360 her hafta sizin için ne yapar?</h2>
+    <div class="steps">
+      <div class="st"><b>1</b><h4>Tarar</h4><p>Türkiye, Gürcistan, Azerbaycan ve Irak'ta yeni ihale, destek programı ve bayi kayıtlarını takip eder.</p></div>
+      <div class="st"><b>2</b><h4>Eşleştirir</h4><p>Ürünlerinize uyanları seçer, haritanıza ekler, süresi geçenleri kaldırır.</p></div>
+      <div class="st"><b>3</b><h4>Mesaj hazırlar</h4><p>Her alıcı için o ülkenin dilinde kısa tanışma mesajı yazar.</p></div>
+      <div class="st"><b>4</b><h4>Haber verir</h4><p>Her hafta size kısa bir özet gönderir. İlk ay ücretsiz.</p></div>
     </div>
   </div>
 </section>
+<footer class="wrap note">Çukurova360 · Hazırlayan: Bensu Hayırkuş · linkedin.com/in/bensu-hayırkuş-478521349<br>Bu sayfa bir demodur. Mesaj çevirileri otomatik hazırlandı; yabancı dildeki mesajları göndermeden önce dili bilen birine okutmanız önerilir. Harita temsilidir, sınırlar yaklaşıktır.</footer>
 
-<footer class="band" style="border-top:1px solid var(--line);padding-block:24px">
-  <div class="wrap note">
-    Bu sayfa bir demodur. İlanlar ve destek programları resmi kurumların ve yerel basının yayımladığı gerçek kayıtlardır; tarihi geçenler otomatik gizlenir. Alıcı ve bayi iletişim bilgileri firmaların kendi siteleri ve rehberlerde herkese açık yayımlanan kurumsal bilgilerdir; aramadan önce güncelliğini kontrol edin. Yurt dışı kayıtlar Türkçe özetlenmiştir; teklif vermeden önce asıl metin okunmalıdır. İlk açılıştaki "Örnek Tarım Makinaları" temsili bir firmadır. Girdiğiniz bilgiler yalnızca bu tarayıcıda saklanır.
-  </div>
-</footer>
+<style>
+dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(5,15,9,.6)}
+.dh{display:flex;justify-content:space-between;gap:10px;align-items:start;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:19px}
+.db{padding:14px 18px 18px}
+.db pre{white-space:pre-wrap;font:15px/1.55 Inter,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px;margin:6px 0 10px}
+.x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px}
+</style>
+<dialog id="dlg"><div class="dh"><div><h3 id="dt"></h3><div class="note" id="dsub"></div></div><button class="x" id="dx" aria-label="Kapat">×</button></div><div class="db" id="db"></div></dialog>
 
 <script>
 {
-const ULKE=["Türkiye","Gürcistan","Azerbaycan","Irak"];
-const D=(y,m,d)=>new Date(y,m-1,d);
-const TR_AY=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
-const fmt=d=>d.getDate()+" "+TR_AY[d.getMonth()]+" "+d.getFullYear();
-/* Kamu ihaleleri: son teklif / ihale tarihi geçince otomatik gizlenir */
-const T=[
- {ad:"İnşaat makineleri alımı",ulke:"Türkiye",kurum:"Kadirli Belediyesi Fen İşleri Müdürlüğü (Osmaniye)",tarih:D(2026,12,10),saat:"11:30",et:["inşaat makinesi","iş makinesi","asfalt","silindir","greyder","yükleyici"],detay:"Açık ihale, 4734 sayılı Kanun. Makineler sözleşmeden sonra 30 gün içinde belediyenin asfalt şantiyesine tek seferde teslim edilecek.",ilet:[["Teklif","EKAP üzerinden, e-imza ile"],["İhale yeri","Kadirli Belediyesi Fen İşleri Müdürlüğü"]],kaynak:"https://www.hasretgazetesi.com.tr/insaat-makineleri-alim-ilani"},
- {ad:"Kar küreme ve tuz serici makine alımı",ulke:"Türkiye",kurum:"Eyyübiye Belediyesi (Şanlıurfa)",tarih:D(2026,12,23),saat:"14:00",et:["kar küreme","kar bıçağı","tuz serici","serici","iş makinesi"],detay:"Açık ihale. Kazanan firma sözleşmeden sonra 5 gün içinde işe başlıyor, makineler 45 gün içinde belediyenin makine ikmal sahasına teslim ediliyor.",ilet:[["Teklif","Yalnızca EKAP üzerinden"],["İhale yeri","Eyyübiye Belediyesi hizmet binası"]],kaynak:"https://www.urfagap.com/eyyubiye-belediyesi-kar-kureme-ve-tuz-serici-makine-ihalesi-acti"}
-];
-/* Destek programları: bit null = süresi belirsiz, devam ediyor */
-const G=[
- {ad:"Devlet Agro Eş Finansman Programı",ulke:"Gürcistan",kim:"Kayıtlı girişimci ve şirketler, kooperatifler",bas:D(2026,7,1),bit:null,et:["makine","ekipman","traktör","kurutma","soğuk hava","işleme","paketleme","sulama","sera","pompa","römork","yem"],oran:"Proje maliyetinin %50'sine kadar, en fazla 2 mn GEL",detay:"1 Temmuz 2026'da başladı. Birincil tarımsal üretim ile ürün depolama ve işleme yatırımlarını tek programda topluyor; modern ve iklime uyumlu teknolojiyi teşvik ediyor. Kooperatiflere daha yüksek oran uygulanıyor. Bu programla makine alacak Gürcü çiftçiye, aşağıdaki bayiler üzerinden ulaşılabilir.",ilet:[["Uygulayan","Kırsal Kalkınma Ajansı (RDA)"],["Web","rda.gov.ge"]],kaynak:"https://rda.gov.ge/en/articles/news/032836-agrotanadaphinansebis-sakhelmtsipho-programa-amoqmedda/"},
- {ad:"TARDİP Ortak Makine Parkı Hibesi",ulke:"Türkiye",kim:"Deprem bölgesindeki 11 ilde (Adana, Osmaniye, Hatay, Kilis, Gaziantep, Kahramanmaraş, Adıyaman, Malatya, Elazığ, Şanlıurfa, Diyarbakır) Bakanlıkça kuruluşu onaylanmış tarımsal amaçlı kooperatif ve birlikler",bas:D(2026,11,23),bit:D(2026,12,23),et:["traktör","toprak işleme","pulluk","tesviye","ekim","dikim","gübre","bitki koruma","ilaçlama","bahçe bitkileri bakım","hasat","harman","biçerdöver","römork","taşıma","yükleme"],oran:"Uygun yatırım maliyetinin %90'ına kadar; örgüt başına en fazla 1,2 milyon ABD doları",detay:"Tarım ve Orman Bakanlığı'nın (Tarım Reformu Genel Müdürlüğü) Dünya Bankası destekli TARDİP projesi kapsamında ortak makine parkı hibesi. Desteklenen makineler: traktörler, toprak işleme ve tesviye, ekim-dikim, gübreleme, bitki koruma, bahçe bitkileri bakım, hasat-harman, hasat sonrası işleme ile taşıma, iletim ve yükleme makineleri. Başvuran örgütün en az 25 aktif çiftçi üyesi olmalı; yatırımın %10'unu kendisi karşılar. Bu kooperatif ve birlikler, makine satan üreticiler için doğrudan alıcı adayıdır.",ilet:[["Son başvuru","23 Aralık 2026, saat 17.00"],["Başvuru","Örgüt yetkilisi tarafından şahsen ve fiziki olarak, kapalı zarfla; faaliyet gösterilen ildeki İl Tarım ve Orman Müdürlüğü, İl Proje Birimi"],["Ek kaynak","AA haberi","https://www.aa.com.tr/tr/ekonomi/deprem-bolgesi-ortak-makine-parki-kurulumu-icin-hibe-cagrisina-23-aralika-kadar-basvurulabilecek/4140639"]],kaynak:"https://www.tarimdanhaber.com/deprem-bolgesindeki-11-ilde-ortak-makine-destegi-kimler-basvurabilecek-sartlar-neler"},
-];
-/* Özel ve kamu alıcılar: bayi, distribütör, ithalatçı */
-const GEN=["makine","ekipman","traktör","römork","pulluk","yem","sulama","kurutma","hasat","biçerdöver","ilaçlama","balya","pompa"];
-const A=[
- {ad:"Gazi Traktör Tarım Aletleri Paz. San. Tic. A.Ş.",ulke:"Türkiye",sehir:"Adana (Ceyhan) · Gaziantep (Şehitkamil)",tur:"Bayi",ne:"Başak Traktör'ün yetkili bayisi; Ceyhan ve Gaziantep'te iki noktası var. Traktör satan bayi, çiftçiye ekipman da önerebilir.",et:GEN,tel:"+90 532 245 79 56 (Ceyhan) · +90 342 271 80 00 · +90 533 377 19 00 (Gaziantep)",mail:"gazitraktor@basakbayi.com.tr",web:"",adres:"Koruklu Mah. 454 Sk. No:6 İç Kapı No:1, Ceyhan / Adana · Sanayi Mh. Sani Konukoğlu Blv. 204-1, Şehitkamil / Gaziantep",kaynak:"https://basaktraktor.com.tr/bayi-agi/yurt-ici-bayi-agi"},
- {ad:"Şahinler Oto Lastik Ticaret Ltd. Şti.",ulke:"Türkiye",sehir:"Hatay, Kırıkhan",tur:"Bayi",ne:"Başak Traktör'ün Kırıkhan'daki yetkili bayisi.",et:GEN,tel:"+90 326 344 63 23 · +90 533 381 37 73",mail:"sahinlertraktor@basakbayi.com.tr",web:"",adres:"Cumhuriyet Mh. Nuriye Civelek Cd., Kırıkhan / Hatay",kaynak:"https://basaktraktor.com.tr/bayi-agi/yurt-ici-bayi-agi"},
- {ad:"Kamalı Ede Otomotiv Tar. San. ve Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Osmaniye, Düziçi",tur:"Bayi",ne:"Başak Traktör'ün Düziçi'ndeki yetkili bayisi.",et:GEN,tel:"+90 328 876 55 65 · +90 544 334 01 80",mail:"kamaliede@basakbayi.com.tr",web:"",adres:"Üzümlü Mh. Refik Cesur Bulvarı, Düziçi / Osmaniye",kaynak:"https://basaktraktor.com.tr/bayi-agi/yurt-ici-bayi-agi"},
- {ad:"Şeran Traktör Otomotiv San. Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Kahramanmaraş, Elbistan",tur:"Bayi",ne:"Başak Traktör'ün Elbistan'daki yetkili bayisi.",et:GEN,tel:"+90 544 423 32 41",mail:"serantraktor@basakbayi.com.tr",web:"",adres:"Güneşli Mah. Mevlana Cad. No:29, Elbistan / Kahramanmaraş",kaynak:"https://basaktraktor.com.tr/bayi-agi/yurt-ici-bayi-agi"},
- {ad:"İşlek Traktör Emlak Otomotiv İnşaat Tarım Gıda San. ve Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Adana (Yüreğir, Sarıçam, Karaisalı)",tur:"Bayi",ne:"Tümosan'ın Adana'daki yetkili bayisi; üç noktası var.",et:GEN,tel:"+90 532 276 15 36 · +90 506 045 19 54 (Karaisalı)",mail:"adana.islek@bayi.tumosan.com.tr",web:"",adres:"Havutlu Mah. Karataş Bulvarı No:551, Yüreğir · Traktörcüler Sitesi No:25, Sarıçam · Karapınar Mah. Turgut Özal Bulvarı No:21-B, Karaisalı / Adana",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Halil Işık - Işıklar Galeri",ulke:"Türkiye",sehir:"Adana (Ceyhan, İmamoğlu)",tur:"Bayi",ne:"Tümosan'ın Ceyhan ve İmamoğlu'ndaki yetkili bayisi.",et:GEN,tel:"+90 322 892 18 50 · +90 532 665 01 30",mail:"adana.isiklar@bayi.tumosan.com.tr",web:"",adres:"Aydemiroğlu Mah. Emin Civelek Bul. No:45, Ceyhan · Fatih Mah. 495. Sk. Traktörcüler Sitesi No:34, İmamoğlu / Adana",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Se-Ca Metal Son İnş. Nak. Oto. San. Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Hatay (Antakya, Kırıkhan)",tur:"Bayi",ne:"Tümosan'ın Hatay'daki yetkili bayisi.",et:GEN,tel:"+90 326 225 17 99 (Antakya) · +90 326 345 33 34 (Kırıkhan)",mail:"hatay.seca@bayi.tumosan.com.tr",web:"",adres:"Yeni Sanayi Sitesi No:45/B Blok No:6, Antakya · Yeni Mahalle RTE Bulvarı No:34, Kırıkhan / Hatay",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Börklüler Otom. San. ve Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Osmaniye, Düziçi",tur:"Bayi",ne:"Tümosan'ın Osmaniye'deki yetkili bayisi.",et:GEN,tel:"+90 544 876 46 55",mail:"osmaniye.borkluler@bayi.tumosan.com.tr",web:"",adres:"Üzümlü Mah. Refik Cesur Bulvarı Traktörcüler Sitesi No:13/28, Düziçi / Osmaniye",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Recep Akar İş Makinaları Gıda İnşaat San. Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Gaziantep (Şehitkamil, Nizip, İslahiye)",tur:"Bayi",ne:"Tümosan'ın Gaziantep'teki yetkili bayisi; üç noktası var.",et:GEN.concat(["iş makinesi"]),tel:"+90 342 360 76 75 · +90 342 238 03 48 · +90 533 160 38 39",mail:"gaziantep.recepakar@bayi.tumosan.com.tr",web:"",adres:"Sanayi Mah. 60021 Nolu Cad. No:1, Şehitkamil · E-24 Yolu Üzeri Opet yanı, Nizip · Fevzi Çakmak Mah. Abdullah Gül Bulvarı No:2, İslahiye / Gaziantep",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Şerif Şimşek / Şimşek Galeri",ulke:"Türkiye",sehir:"Kahramanmaraş (Elbistan, Göksun)",tur:"Bayi",ne:"Tümosan'ın Elbistan ve Göksun'daki yetkili bayisi.",et:GEN,tel:"+90 344 413 39 66 · +90 542 420 75 75 (Elbistan) · +90 542 414 16 56 (Göksun)",mail:"kahramanmaras.serifsimsek@bayi.tumosan.com.tr",web:"",adres:"Güneşli Mah. Fatih Cad. No:20, Elbistan · Kayabaşı Mah. Yavuz Sultan Selim Cad. No:7/B, Göksun / Kahramanmaraş",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Güneş Oto Galeri",ulke:"Türkiye",sehir:"Kahramanmaraş, Dulkadiroğlu",tur:"Bayi",ne:"Tümosan'ın Kahramanmaraş merkezdeki yetkili bayisi.",et:GEN,tel:"+90 344 236 04 90 · +90 544 299 96 00",mail:"kahramanmaras.mahmutsulayici@bayi.tumosan.com.tr",web:"",adres:"RTE Bulvarı No:88, Dulkadiroğlu / Kahramanmaraş",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Koçaklar Otomotiv Traktör San. Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Konya (Merkez, Kadınhanı, Altınekin)",tur:"Bayi",ne:"Tümosan'ın Konya'daki yetkili bayisi; üç noktası var.",et:GEN,tel:"+90 332 237 75 75 (Merkez) · +90 332 834 34 19 (Kadınhanı) · +90 332 631 25 65 (Altınekin)",mail:"konya.kocaklar@bayi.tumosan.com.tr",web:"",adres:"Fevzi Çakmak Mah. 10489 Sk. No:1/1, Merkez · Tepebaşı Mah. 124486 Sk. No:28/A, Kadınhanı · Ölmez Mah. Vatan Cad. No:70, Altınekin / Konya",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Yasen Tarım Otomotiv Nak. Gıda San. Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Konya (Kulu, Yeniceoba, Cihanbeyli)",tur:"Bayi",ne:"Tümosan'ın Konya'nın kuzeyindeki yetkili bayisi; üç noktası var.",et:GEN,tel:"+90 332 342 13 17 · +90 533 265 69 07 · +90 532 760 71 56 (Kulu)",mail:"konya.yasen@bayi.tumosan.com.tr",web:"",adres:"Fatih Sultan Mehmet Mah. Ankara Cad. No:2089/C, Kulu · Yeniceoba Mah. Yeniceoba Cad. No:25/F, Yeniceoba · Cumhuriyet Mah. Ankara Cad. No:1164/A, Cihanbeyli / Konya",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Memiş Koçak Trk. Otom. San. ve Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Konya, Çumra",tur:"Bayi",ne:"Tümosan'ın Çumra'daki yetkili bayisi.",et:GEN,tel:"+90 332 447 27 27 · +90 537 296 64 68",mail:"konya.memiskocak@bayi.tumosan.com.tr",web:"",adres:"Musalla Bağları Mah. Ekber Sk. No:7, Çumra / Konya",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Uğurlu Oto. Pet. Nak. Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Konya, Karapınar",tur:"Bayi",ne:"Tümosan'ın Karapınar'daki yetkili bayisi.",et:GEN,tel:"+90 332 734 73 30",mail:"konya.ugurlu@bayi.tumosan.com.tr",web:"",adres:"Adalet Mah. Yeni Sanayi Sitesi A Blok Gediz Sk. No:46, Karapınar / Konya",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Özüdoğru Nakliye Zirai İnşaat Tic. ve San. Ltd. Şti.",ulke:"Türkiye",sehir:"Konya (Çeltik, Yunak)",tur:"Bayi",ne:"Tümosan'ın Çeltik ve Yunak'taki yetkili bayisi.",et:GEN,tel:"+90 332 871 20 23 (Çeltik) · +90 332 851 32 02 (Yunak)",mail:"konya.ozudogru@bayi.tumosan.com.tr",web:"",adres:"Selçuk Mah. Hükümet Meydanı, Çeltik · Yeni Mah. Hükümet Cad. No:131, Yunak / Konya",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Bayatlı Otomotiv İnşaat Hayv. Tarım Emlak Petrol Taahhüt San. ve Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Konya (Akşehir, Beyşehir, Seydişehir)",tur:"Bayi",ne:"Tümosan'ın Konya'nın batısındaki yetkili bayisi; üç noktası var.",et:GEN,tel:"+90 542 730 95 96 (Akşehir) · +90 541 512 10 72 (Beyşehir) · +90 542 431 00 85 (Seydişehir)",mail:"konya.bunyaminkaynaci@bayi.tumosan.com.tr",web:"",adres:"İstasyon Mah. İstasyon Cad. No:52, Akşehir · Dalyan Mah. Atatürk Cad. No:133/A, Beyşehir · Kızılcalar Mah. Necati Kalaycıoğlu Cad., Seydişehir / Konya",kaynak:"https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi"},
- {ad:"Alparslan Traktör A.Ş.",ulke:"Türkiye",sehir:"Konya (Altınekin, Ilgın, Seydişehir, Beyşehir, Çumra)",tur:"Bayi",ne:"New Holland'ın Konya'daki yetkili bayisi; beş ilçede altı satış noktası var.",et:GEN,tel:"+90 332 631 22 33 (Altınekin) · +90 332 882 50 77 (Ilgın) · +90 332 582 80 75 · +90 332 342 47 60 (Seydişehir) · +90 332 512 20 00 (Beyşehir) · +90 332 447 66 50 (Çumra)",mail:"konya_alparslantraktor@tbayi.turktraktor.com.tr",web:"",adres:"Ölmez Mah. Vatan Cad. No:58A, Altınekin · Uçarı Mah. 501 Sok. No:1/A, Ilgın · Hacı Seyitali Mah. Seyit Harun Blv. No:11/B ve Alaylar 2 Mah. Yeni Oto Sanayi No:3/4, Seydişehir · Dalyan Mah. Şehit İbrahim Bey Cad. No:89/A, Beyşehir · Çaybaşı Mah. Ebul Feyiz Elçibey Cad. A Blok No:62E, Çumra / Konya",kaynak:"https://www.newholland.com.tr/bayi-ve-servisler"},
- {ad:"Özkurt Traktör Tarım Makinaları İnş. San. ve Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Konya (Ereğli, Karapınar)",tur:"Bayi",ne:"New Holland'ın Karaman'daki yetkili bayisi; Konya'da Ereğli ve Karapınar'da satış şubesi var.",et:GEN,tel:"+90 533 770 62 21 (Ereğli) · +90 542 542 42 99 (Karapınar)",mail:"karaman_ozkurt@tbayi.turktraktor.com.tr",web:"",adres:"Ziya Gökalp Mah. Adana Cad. Akaryakıt St. No:257/1, Ereğli · Adalet Mah. Konya Cad. No:120, Karapınar / Konya",kaynak:"https://www.newholland.com.tr/bayi-ve-servisler"},
- {ad:"Altılar Otomotiv ve Tarım Ürünleri Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Konya, Cihanbeyli",tur:"Bayi",ne:"New Holland'ın Kulu'daki yetkili bayisinin Cihanbeyli satış şubesi.",et:GEN,tel:"+90 533 934 54 46",mail:"kulu_altilar@tbayi.turktraktor.com.tr",web:"",adres:"Köprübaşı Mah. Konya Cad. No:170, Cihanbeyli / Konya",kaynak:"https://www.newholland.com.tr/bayi-ve-servisler"},
- {ad:"Üstünler Tarım Ürünleri Nakliyat Petrol İnşaat Day. Tük. Mad. Tic. ve San. Ltd. Şti.",ulke:"Türkiye",sehir:"Konya, Akşehir",tur:"Bayi",ne:"New Holland'ın Polatlı'daki yetkili bayisinin Akşehir satış ve servis noktası.",et:GEN,tel:"+90 532 159 32 00",mail:"polatli_ustunler@tbayi.turktraktor.com.tr",web:"",adres:"İstasyon Mah. İstasyon Cad. No:171B, Akşehir / Konya",kaynak:"https://www.newholland.com.tr/bayi-ve-servisler"},
- {ad:"Bilgin Traktör – Nizip Şube",ulke:"Türkiye",sehir:"Gaziantep, Nizip",tur:"Bayi",ne:"New Holland'ın Birecik'teki yetkili bayisinin Nizip satış şubesi.",et:GEN,tel:"+90 342 517 10 81",mail:"birecik_bilgin@tbayi.turktraktor.com.tr",web:"",adres:"İstasyon Mah. M. Ülkü Bilgi Blv. No:73/A-B, Nizip / Gaziantep",kaynak:"https://www.newholland.com.tr/bayi-ve-servisler"},
- {ad:"Cahit Köse Motorlu Araçlar San. ve Tic. Ltd. Şti.",ulke:"Türkiye",sehir:"Kahramanmaraş, Dulkadiroğlu",tur:"Bayi",ne:"New Holland'ın İslahiye'deki yetkili bayisinin Kahramanmaraş satış şubesi.",et:GEN,tel:"+90 344 231 27 86",mail:"islahiye_cahitkose@tbayi.turktraktor.com.tr",web:"",adres:"Egemenlik Mah. Doğu Çevre Yolu Blv. No:9/1A, Dulkadiroğlu / Kahramanmaraş",kaynak:"https://www.newholland.com.tr/bayi-ve-servisler"},
- {ad:"Agromotors",ulke:"Gürcistan",sehir:"Tiflis, Lilo",tur:"Bayi",ne:"John Deere'nin Gürcistan resmi bayisi. Traktör ve tarım makinesi satışı.",et:GEN,tel:"230 80 98",mail:"info@agromotors.ge",web:"agromotors.ge",adres:"162 Kakheti Highway",kaynak:"https://www.yell.ge/companies.php?lan=eng&rub=365"},
- {ad:"GT Group",ulke:"Gürcistan",sehir:"Tiflis, Digomi",tur:"Distribütör",ne:"Tarım ekipmanı ve makineleri kategorisinde kayıtlı; New Holland'ın Gürcistan distribütörü olarak atanmıştı (2009).",et:GEN,tel:"2 740 440 · 2 740 740",mail:"info@gtgroup.ge",web:"gtgroup.ge",adres:"216 Agmashenebeli Alley",kaynak:"https://www.yell.ge/companies.php?lan=eng&rub=365"},
- {ad:"KALO – Traktor Technologies",ulke:"Gürcistan",sehir:"Tiflis, Mtatsminda",tur:"Bayi",ne:"Traktör ve tarım teknolojileri.",et:GEN,tel:"2 500 605",mail:"info@kalo.ge",web:"kalo.ge",adres:"11 Chitadze St.",kaynak:"https://www.yell.ge/companies.php?lan=eng&rub=365"},
- {ad:"Agrotechno",ulke:"Gürcistan",sehir:"Tiflis, Lilo",tur:"Bayi",ne:"Tarım ekipmanı ve makineleri.",et:GEN,tel:"272 11 00",mail:"info@at.com.ge",web:"agrotechno.ge",adres:"15 km Kakheti Highway",kaynak:"https://www.yell.ge/companies.php?lan=eng&rub=365"},
- {ad:"Agrozone",ulke:"Gürcistan",sehir:"Tiflis, Lilo",tur:"Bayi",ne:"Tarım ekipmanı ve makineleri.",et:GEN,tel:"240 76 56",mail:"info@agrozone.ge",web:"agrozone.ge",adres:"129 Kakheti Highway",kaynak:"https://www.yell.ge/companies.php?lan=eng&rub=365"},
- {ad:"World Technic",ulke:"Gürcistan",sehir:"Tiflis, Ortachala",tur:"Bayi",ne:"Tarım ekipmanı ve makineleri.",et:GEN.concat(["iş makinesi"]),tel:"290 50 00",mail:"info@worldtechnic.ge",web:"worldtechnic.ge",adres:"51 Gorgasali St.",kaynak:"https://www.yell.ge/companies.php?lan=eng&rub=365"},
- {ad:"Agroleasing ASC",ulke:"Azerbaycan",sehir:"Bakü",tur:"Devlet şirketi, ithalatçı",ne:"Tarım Bakanlığı'na bağlı. Traktör, biçerdöver ve diğer makineleri ithal edip çiftçiye sübvansiyonlu satıyor; tek seferde 3.400'ü aşkın makine aldığı oldu.",et:GEN,tel:"+994 12 425 66 94",mail:"",web:"",adres:"Bakıxanov qəs., B. Bünyadov küç. 12",kaynak:"https://www.trend.az/business/tenders/2905509.html"},
- {ad:"Polyagro",ulke:"Azerbaycan",sehir:"Bakü",tur:"Mühendislik ve taahhüt",ne:"Sulama sistemleri kuran mühendislik firması: pompa, boru, damla sulama ekipmanı alıcısı.",et:["sulama","damla","yağmurlama","pompa","boru"],tel:"+994 50 227 10 05",mail:"",web:"polyagro.az",adres:"115 Heydər Əliyev pr.",kaynak:"https://www.zoominfo.com/c/polyagro/472632842"},
- {ad:"Vara Agricultural Machinery (VAM)",ulke:"Irak",sehir:"Erbil",tur:"İthalatçı, distribütör",ne:"Vara Grubu'nun tarım şirketi (2020). Traktör, biçerdöver, yedek parça ve tarım ekipmanı ithal edip dağıtıyor; Erbil, Süleymaniye ve Bağdat'ta şubeleri var.",et:GEN.concat(["yedek parça","iş makinesi"]),tel:"+964 780 440 1212 (VAM) · +964 750 470 8090 (merkez)",mail:"sales@varamachinery.com",web:"varamachinery.com",adres:"100 Metre Cad., Kerkük kavşağı, Erbil",kaynak:"https://www.varamachinery.com/"},
- {ad:"Guljwan Company",ulke:"Irak",dil:"en",sehir:"Erbil, Duhok, Süleymaniye, Şeyhan, Kerkük",tur:"Distribütör",ne:"Türk markası Hattat traktörlerinin Irak'taki yetkili bayisi (2016-2030). Tarım ekipmanı ve tarım malzemesi toptan-perakende satışı da yapıyor. Türk üreticiyle çalışmaya alışkın.",et:GEN,tel:"+964 750 458 8826",mail:"",web:"guljwan-company.com",adres:"",kaynak:"https://www.guljwan-company.com/"},
- {ad:"Agrimatco Iraq",ulke:"Irak",sehir:"Erbil",tur:"Distribütör",ne:"Tarım girdileri ve ekipmanı: sulama, sera ve bitki koruma ürünleri.",et:["sulama","damla","sera","ilaçlama","pompa","tohum","gübre"],tel:"+964 772 266 0989",mail:"agrimatco.kurdistan@agrimatco-me.com",web:"agrimatco-iraq.com",adres:"Ronaki Cad., Erbil",kaynak:"https://www.agrimatco-iraq.com/Contact"}
-];
-const REH={
- "Türkiye":{s:"Kamu alımları EKAP'ta; ilanlar Resmi Gazete'de ve ilan.gov.tr'de.",m:["İhale dokümanı EKAP'ta ücretsiz görülür; teklif e-imza ile EKAP üzerinden verilir.","Belediyeler ortak tarım makinesi projeleriyle toplu alım yapıyor (2026'da Manisa 144, Kocaeli 105 kalem). Bu ilanlar genelde yaz ve sonbaharda çıkar.","Hibe duyuruları Tarım ve Orman Bakanlığı il müdürlüklerinde ve TKDK'da yayımlanır."],l:[["ilan.gov.tr makine alımları","https://www.ilan.gov.tr/ilan/kategori/574/makine-alimlari"],["EKAP","https://ekap.kik.gov.tr/"]]},
- "Gürcistan":{s:"Tüm kamu alımları tek bir elektronik sistemden yapılır.",m:["Portal İngilizce kullanılabilir; ücretsiz hesapla e-posta uyarısı kurulabilir.","Yabancı firmalar için teklif süreleri kısa olabilir; belgelerin Gürcüce çevirisi istenebilir.","Devlet, çiftçinin makine yatırımının bir kısmını Kırsal Kalkınma Ajansı üzerinden ödüyor. Çiftçi makineyi yerel bayiden alır: bayilerle anlaşmak en hızlı yol.","Tiflis'teki sabit hatları yurt dışından ararken numaranın başına +995 32 eklenir."],l:[["Gürcistan e-ihale (Ge-GP)","https://tenders.procurement.gov.ge/public/?lang=en"],["Kırsal Kalkınma Ajansı","https://rda.gov.ge/en/programs/"],["Tarım ekipmanı firmaları rehberi","https://www.yell.ge/companies.php?lan=eng&rub=365"]]},
- "Azerbaycan":{s:"Kamu alımları etender.gov.az portalında.",m:["Tedarikçi kaydı ASAN Login ile; belgeler ASAN İmza veya SİMA ile imzalanır. Tam dokümanı açmak ücretlidir.","Devlete ait Agroleasing, tarım makinesi ithal edip çiftçiye sübvansiyonlu satıyor: en büyük tek alıcı.","Pazar haberi: Kasım 2026'da, traktör satışını ve yedek parça ithalatını 1 Ocak 2027'den itibaren 6 yıl KDV'den ve gümrükten muaf tutan bir yasa önerisi bütçe paketine girdi. Kesinleşirse traktör talebi artabilir."],l:[["Azerbaycan e-ihale","https://etender.gov.az/"],["KDV muafiyeti haberi","https://report.az/en/business/azerbaijan-proposes-six-year-vat-exemption-for-agricultural-machinery"]]},
- "Irak":{s:"Tarım ekipmanı alımlarının görünür kısmı BM kuruluşları (FAO, UNDP) üzerinden; asıl pazar özel bayiler.",m:["BM ihaleleri UNGM'de yayımlanır; ücretsiz tedarikçi kaydı gerekir. FAO Irak her yıl sulama, tozlaşma ve tarla makinesi alımları yapıyor.","Kuzey Irak'taki (Erbil, Duhok, Süleymaniye) bayiler Türk ürününü tanıyor; Hattat traktör bu bölgede yetkili distribütörle satılıyor.","Irak numaralarında ülke kodu +964."],l:[["UNGM ihale ilanları","https://www.ungm.org/Public/Notice"]]}
+const A=[{"ad": "Gazi Traktör Tarım Aletleri Paz. San. Tic. A.Ş.", "ulke": "Türkiye", "bolge": "Çukurova ve Hatay", "tur": "Bayi", "sehir": "Adana (Ceyhan) · Gaziantep (Şehitkamil)", "ne": "Başak Traktör'ün yetkili bayisi; Ceyhan ve Gaziantep'te iki noktası var.", "marka": "Başak Traktör", "tel": "+90 532 245 79 56 (Ceyhan) · +90 342 271 80 00 · +90 533 377 19 00 (Gaziantep)", "mail": "gazitraktor@basakbayi.com.tr", "kaynak": "https://basaktraktor.com.tr/bayi-agi/yurt-ici-bayi-agi", "ll": [35.81, 37.03], "dil": "tr"}, {"ad": "Şahinler Oto Lastik Ticaret Ltd. Şti.", "ulke": "Türkiye", "bolge": "Çukurova ve Hatay", "tur": "Bayi", "sehir": "Hatay, Kırıkhan", "ne": "Başak Traktör'ün Kırıkhan'daki yetkili bayisi.", "marka": "Başak Traktör", "tel": "+90 326 344 63 23 · +90 533 381 37 73", "mail": "sahinlertraktor@basakbayi.com.tr", "kaynak": "https://basaktraktor.com.tr/bayi-agi/yurt-ici-bayi-agi", "ll": [36.36, 36.5], "dil": "tr"}, {"ad": "Kamalı Ede Otomotiv Tar. San. ve Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Çukurova ve Hatay", "tur": "Bayi", "sehir": "Osmaniye, Düziçi", "ne": "Başak Traktör'ün Düziçi'ndeki yetkili bayisi.", "marka": "Başak Traktör", "tel": "+90 328 876 55 65 · +90 544 334 01 80", "mail": "kamaliede@basakbayi.com.tr", "kaynak": "https://basaktraktor.com.tr/bayi-agi/yurt-ici-bayi-agi", "ll": [36.45, 37.24], "dil": "tr"}, {"ad": "Şeran Traktör Otomotiv San. Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Gaziantep ve Kahramanmaraş", "tur": "Bayi", "sehir": "Kahramanmaraş, Elbistan", "ne": "Başak Traktör'ün Elbistan'daki yetkili bayisi.", "marka": "Başak Traktör", "tel": "+90 544 423 32 41", "mail": "serantraktor@basakbayi.com.tr", "kaynak": "https://basaktraktor.com.tr/bayi-agi/yurt-ici-bayi-agi", "ll": [37.2, 38.2], "dil": "tr"}, {"ad": "İşlek Traktör Emlak Otomotiv İnşaat Tarım Gıda San. ve Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Çukurova ve Hatay", "tur": "Bayi", "sehir": "Adana (Yüreğir, Sarıçam, Karaisalı)", "ne": "Tümosan'ın Adana'daki yetkili bayisi; üç noktası var.", "marka": "Tümosan", "tel": "+90 532 276 15 36 · +90 506 045 19 54 (Karaisalı)", "mail": "adana.islek@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [35.38, 36.99], "dil": "tr"}, {"ad": "Halil Işık - Işıklar Galeri", "ulke": "Türkiye", "bolge": "Çukurova ve Hatay", "tur": "Bayi", "sehir": "Adana (Ceyhan, İmamoğlu)", "ne": "Tümosan'ın Ceyhan ve İmamoğlu'ndaki yetkili bayisi.", "marka": "Tümosan", "tel": "+90 322 892 18 50 · +90 532 665 01 30", "mail": "adana.isiklar@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [35.7, 37.16], "dil": "tr"}, {"ad": "Se-Ca Metal Son İnş. Nak. Oto. San. Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Çukurova ve Hatay", "tur": "Bayi", "sehir": "Hatay (Antakya, Kırıkhan)", "ne": "Tümosan'ın Hatay'daki yetkili bayisi.", "marka": "Tümosan", "tel": "+90 326 225 17 99 (Antakya) · +90 326 345 33 34 (Kırıkhan)", "mail": "hatay.seca@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [36.16, 36.2], "dil": "tr"}, {"ad": "Börklüler Otom. San. ve Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Çukurova ve Hatay", "tur": "Bayi", "sehir": "Osmaniye, Düziçi", "ne": "Tümosan'ın Osmaniye'deki yetkili bayisi.", "marka": "Tümosan", "tel": "+90 544 876 46 55", "mail": "osmaniye.borkluler@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [36.52, 37.3], "dil": "tr"}, {"ad": "Recep Akar İş Makinaları Gıda İnşaat San. Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Gaziantep ve Kahramanmaraş", "tur": "Bayi", "sehir": "Gaziantep (Şehitkamil, Nizip, İslahiye)", "ne": "Tümosan'ın Gaziantep'teki yetkili bayisi; üç noktası var.", "marka": "Tümosan", "tel": "+90 342 360 76 75 · +90 342 238 03 48 · +90 533 160 38 39", "mail": "gaziantep.recepakar@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [37.38, 37.06], "dil": "tr"}, {"ad": "Şerif Şimşek / Şimşek Galeri", "ulke": "Türkiye", "bolge": "Gaziantep ve Kahramanmaraş", "tur": "Bayi", "sehir": "Kahramanmaraş (Elbistan, Göksun)", "ne": "Tümosan'ın Elbistan ve Göksun'daki yetkili bayisi.", "marka": "Tümosan", "tel": "+90 344 413 39 66 · +90 542 420 75 75 (Elbistan) · +90 542 414 16 56 (Göksun)", "mail": "kahramanmaras.serifsimsek@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [37.05, 38.12], "dil": "tr"}, {"ad": "Güneş Oto Galeri", "ulke": "Türkiye", "bolge": "Gaziantep ve Kahramanmaraş", "tur": "Bayi", "sehir": "Kahramanmaraş, Dulkadiroğlu", "ne": "Tümosan'ın Kahramanmaraş merkezdeki yetkili bayisi.", "marka": "Tümosan", "tel": "+90 344 236 04 90 · +90 544 299 96 00", "mail": "kahramanmaras.mahmutsulayici@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [36.94, 37.58], "dil": "tr"}, {"ad": "Koçaklar Otomotiv Traktör San. Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Konya", "tur": "Bayi", "sehir": "Konya (Merkez, Kadınhanı, Altınekin)", "ne": "Tümosan'ın Konya'daki yetkili bayisi; üç noktası var.", "marka": "Tümosan", "tel": "+90 332 237 75 75 (Merkez) · +90 332 834 34 19 (Kadınhanı) · +90 332 631 25 65 (Altınekin)", "mail": "konya.kocaklar@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [32.48, 37.87], "dil": "tr"}, {"ad": "Yasen Tarım Otomotiv Nak. Gıda San. Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Konya", "tur": "Bayi", "sehir": "Konya (Kulu, Yeniceoba, Cihanbeyli)", "ne": "Tümosan'ın Konya'nın kuzeyindeki yetkili bayisi; üç noktası var.", "marka": "Tümosan", "tel": "+90 332 342 13 17 · +90 533 265 69 07 · +90 532 760 71 56 (Kulu)", "mail": "konya.yasen@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [33.08, 39.09], "dil": "tr"}, {"ad": "Memiş Koçak Trk. Otom. San. ve Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Konya", "tur": "Bayi", "sehir": "Konya, Çumra", "ne": "Tümosan'ın Çumra'daki yetkili bayisi.", "marka": "Tümosan", "tel": "+90 332 447 27 27 · +90 537 296 64 68", "mail": "konya.memiskocak@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [32.77, 37.57], "dil": "tr"}, {"ad": "Uğurlu Oto. Pet. Nak. Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Konya", "tur": "Bayi", "sehir": "Konya, Karapınar", "ne": "Tümosan'ın Karapınar'daki yetkili bayisi.", "marka": "Tümosan", "tel": "+90 332 734 73 30", "mail": "konya.ugurlu@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [33.55, 37.72], "dil": "tr"}, {"ad": "Özüdoğru Nakliye Zirai İnşaat Tic. ve San. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Konya", "tur": "Bayi", "sehir": "Konya (Çeltik, Yunak)", "ne": "Tümosan'ın Çeltik ve Yunak'taki yetkili bayisi.", "marka": "Tümosan", "tel": "+90 332 871 20 23 (Çeltik) · +90 332 851 32 02 (Yunak)", "mail": "konya.ozudogru@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [31.79, 39.02], "dil": "tr"}, {"ad": "Bayatlı Otomotiv İnşaat Hayv. Tarım Emlak Petrol Taahhüt San. ve Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Konya", "tur": "Bayi", "sehir": "Konya (Akşehir, Beyşehir, Seydişehir)", "ne": "Tümosan'ın Konya'nın batısındaki yetkili bayisi; üç noktası var.", "marka": "Tümosan", "tel": "+90 542 730 95 96 (Akşehir) · +90 541 512 10 72 (Beyşehir) · +90 542 431 00 85 (Seydişehir)", "mail": "konya.bunyaminkaynaci@bayi.tumosan.com.tr", "kaynak": "https://www.tumosan.com.tr/tr/bayi-ve-servis-haritasi", "ll": [31.42, 38.36], "dil": "tr"}, {"ad": "Alparslan Traktör A.Ş.", "ulke": "Türkiye", "bolge": "Konya", "tur": "Bayi", "sehir": "Konya (Altınekin, Ilgın, Seydişehir, Beyşehir, Çumra)", "ne": "New Holland'ın Konya'daki yetkili bayisi; beş ilçede altı satış noktası var.", "marka": "New Holland", "tel": "+90 332 631 22 33 (Altınekin) · +90 332 882 50 77 (Ilgın) · +90 332 582 80 75 · +90 332 342 47 60 (Seydişehir) · +90 332 512 20 00 (Beyşehir) · +90 332 447 66 50 (Çumra)", "mail": "konya_alparslantraktor@tbayi.turktraktor.com.tr", "kaynak": "https://www.newholland.com.tr/bayi-ve-servisler", "ll": [32.87, 38.31], "dil": "tr"}, {"ad": "Özkurt Traktör Tarım Makinaları İnş. San. ve Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Konya", "tur": "Bayi", "sehir": "Konya (Ereğli, Karapınar)", "ne": "New Holland'ın Karaman'daki yetkili bayisi; Konya'da Ereğli ve Karapınar'da satış şubesi var.", "marka": "New Holland", "tel": "+90 533 770 62 21 (Ereğli) · +90 542 542 42 99 (Karapınar)", "mail": "karaman_ozkurt@tbayi.turktraktor.com.tr", "kaynak": "https://www.newholland.com.tr/bayi-ve-servisler", "ll": [34.05, 37.51], "dil": "tr"}, {"ad": "Altılar Otomotiv ve Tarım Ürünleri Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Konya", "tur": "Bayi", "sehir": "Konya, Cihanbeyli", "ne": "New Holland'ın Kulu'daki yetkili bayisinin Cihanbeyli satış şubesi.", "marka": "New Holland", "tel": "+90 533 934 54 46", "mail": "kulu_altilar@tbayi.turktraktor.com.tr", "kaynak": "https://www.newholland.com.tr/bayi-ve-servisler", "ll": [32.92, 38.66], "dil": "tr"}, {"ad": "Üstünler Tarım Ürünleri Nakliyat Petrol İnşaat Day. Tük. Mad. Tic. ve San. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Konya", "tur": "Bayi", "sehir": "Konya, Akşehir", "ne": "New Holland'ın Polatlı'daki yetkili bayisinin Akşehir satış ve servis noktası.", "marka": "New Holland", "tel": "+90 532 159 32 00", "mail": "polatli_ustunler@tbayi.turktraktor.com.tr", "kaynak": "https://www.newholland.com.tr/bayi-ve-servisler", "ll": [31.5, 38.3], "dil": "tr"}, {"ad": "Bilgin Traktör – Nizip Şube", "ulke": "Türkiye", "bolge": "Gaziantep ve Kahramanmaraş", "tur": "Bayi", "sehir": "Gaziantep, Nizip", "ne": "New Holland'ın Birecik'teki yetkili bayisinin Nizip satış şubesi.", "marka": "New Holland", "tel": "+90 342 517 10 81", "mail": "birecik_bilgin@tbayi.turktraktor.com.tr", "kaynak": "https://www.newholland.com.tr/bayi-ve-servisler", "ll": [37.79, 37.01], "dil": "tr"}, {"ad": "Cahit Köse Motorlu Araçlar San. ve Tic. Ltd. Şti.", "ulke": "Türkiye", "bolge": "Gaziantep ve Kahramanmaraş", "tur": "Bayi", "sehir": "Kahramanmaraş, Dulkadiroğlu", "ne": "New Holland'ın İslahiye'deki yetkili bayisinin Kahramanmaraş satış şubesi.", "marka": "New Holland", "tel": "+90 344 231 27 86", "mail": "islahiye_cahitkose@tbayi.turktraktor.com.tr", "kaynak": "https://www.newholland.com.tr/bayi-ve-servisler", "ll": [36.88, 37.52], "dil": "tr"}, {"ad": "Agromotors", "ulke": "Gürcistan", "bolge": "Gürcistan", "tur": "Bayi", "sehir": "Tiflis, Lilo", "ne": "John Deere'nin Gürcistan resmi bayisi.", "marka": "John Deere", "tel": "+995 32 230 80 98", "mail": "info@agromotors.ge", "kaynak": "https://www.yell.ge/companies.php?lan=eng&rub=365", "ll": [44.86, 41.74], "dil": "ka"}, {"ad": "GT Group", "ulke": "Gürcistan", "bolge": "Gürcistan", "tur": "Distribütör", "sehir": "Tiflis, Digomi", "ne": "Tarım ekipmanı ve makineleri kategorisinde kayıtlı; New Holland'ın Gürcistan distribütörü olarak atanmıştı (2009).", "marka": "New Holland", "tel": "+995 32 2 740 440 · +995 32 2 740 740", "mail": "info@gtgroup.ge", "kaynak": "https://www.yell.ge/companies.php?lan=eng&rub=365", "ll": [44.75, 41.78], "dil": "ka"}, {"ad": "KALO – Traktor Technologies", "ulke": "Gürcistan", "bolge": "Gürcistan", "tur": "Bayi", "sehir": "Tiflis, Mtatsminda", "ne": "Traktör ve tarım teknolojileri.", "marka": "", "tel": "+995 32 2 500 605", "mail": "info@kalo.ge", "kaynak": "https://www.yell.ge/companies.php?lan=eng&rub=365", "ll": [44.8, 41.69], "dil": "ka"}, {"ad": "Agrotechno", "ulke": "Gürcistan", "bolge": "Gürcistan", "tur": "Bayi", "sehir": "Tiflis, Lilo", "ne": "Tarım ekipmanı ve makineleri.", "marka": "", "tel": "+995 32 272 11 00", "mail": "info@at.com.ge", "kaynak": "https://www.yell.ge/companies.php?lan=eng&rub=365", "ll": [44.88, 41.69], "dil": "ka"}, {"ad": "Agrozone", "ulke": "Gürcistan", "bolge": "Gürcistan", "tur": "Bayi", "sehir": "Tiflis, Lilo", "ne": "Tarım ekipmanı ve makineleri.", "marka": "", "tel": "+995 32 240 76 56", "mail": "info@agrozone.ge", "kaynak": "https://www.yell.ge/companies.php?lan=eng&rub=365", "ll": [44.92, 41.75], "dil": "ka"}, {"ad": "World Technic", "ulke": "Gürcistan", "bolge": "Gürcistan", "tur": "Bayi", "sehir": "Tiflis, Ortachala", "ne": "Tarım ekipmanı ve makineleri.", "marka": "", "tel": "+995 32 290 50 00", "mail": "info@worldtechnic.ge", "kaynak": "https://www.yell.ge/companies.php?lan=eng&rub=365", "ll": [44.82, 41.65], "dil": "ka"}, {"ad": "Vara Agricultural Machinery (VAM)", "ulke": "Irak", "bolge": "Irak", "tur": "İthalatçı, distribütör", "sehir": "Erbil", "ne": "Vara Grubu'nun tarım şirketi (2020).", "marka": "", "tel": "+964 780 440 1212 (VAM) · +964 750 470 8090 (merkez)", "mail": "sales@varamachinery.com", "kaynak": "https://www.varamachinery.com/", "ll": [44.01, 36.19], "dil": "ar"}, {"ad": "Guljwan Company", "ulke": "Irak", "bolge": "Irak", "tur": "Distribütör", "sehir": "Erbil, Duhok, Süleymaniye, Şeyhan, Kerkük", "ne": "Türk markası Hattat traktörlerinin Irak'taki yetkili bayisi (2016-2030).", "marka": "Hattat", "tel": "+964 750 458 8826", "mail": "", "kaynak": "https://www.guljwan-company.com/", "ll": [43.98, 36.86], "dil": "en"}];
+const F={firma:"Bull Tornado (Tornado Tarım Makineleri)",sehir:"Adana",ll:[35.32,37.0],urun:["benzinli çapa makinesi","dizel çapa makinesi"]};
+const URUN={ka:["ბენზინის კულტივატორი","დიზელის კულტივატორი"],ar:["عزّاقة تعمل بالبنزين","عزّاقة تعمل بالديزل"],en:["petrol rotary tiller (motor hoe)","diesel rotary tiller (motor hoe)"]};
+const MSG={
+ tr:o=>`Merhaba ${o.a},\n\nBiz ${o.f}, ${o.s} merkezli bir üreticiyiz. Ürettiklerimiz: ${o.u}. Ürünlerimizi bölgenizde sizin aracılığınızla satmak istiyoruz. İlgilenirseniz ürün bilgilerimizi ve fiyatlarımızı gönderebiliriz.\n\nİlgilenmiyorsanız bu mesajı yanıtlamanız yeterli.\n\n${o.f}`,
+ ka:o=>`გამარჯობა, ${o.a}!\n\nჩვენ ვართ ${o.f}, მწარმოებელი კომპანია (${o.s}, თურქეთი). ჩვენი პროდუქცია: ${o.u}. გვსურს ჩვენი პროდუქციის გაყიდვა თქვენს რეგიონში თქვენი მეშვეობით. თუ დაინტერესდებით, გამოგიგზავნით ინფორმაციას პროდუქციისა და ფასების შესახებ.\n\nთუ არ ხართ დაინტერესებული, საკმარისია ამ შეტყობინებას უპასუხოთ.\n\n${o.f}`,
+ en:o=>`Dear ${o.a},\n\nWe are ${o.f}, a manufacturer based in ${o.s}, Türkiye. Our products: ${o.u}. We would like to sell our products in your region through your company. If you are interested, we would be glad to send you product information and prices.\n\nIf you are not interested, a short reply to this message is enough.\n\n${o.f}`,
+ ar:o=>`مرحباً ${o.a}،\n\nنحن ${o.f}، شركة مصنّعة مقرّها ${o.s} (تركيا). منتجاتنا: ${o.u}. نرغب في بيع منتجاتنا في منطقتكم عن طريقكم. إذا كان لديكم اهتمام، يسعدنا إرسال معلومات المنتجات والأسعار.\n\nإذا لم يكن لديكم اهتمام، يكفي أن تردّوا على هذه الرسالة.\n\n${o.f}`
 };
-const DEF={sektorler:[{ad:"Tarım makineleri",urunler:["Traktör","Yem karma makinesi","Römork","Pulluk","Sulama pompası","Kurutma makinesi","İlaçlama makinesi","Hasat makinesi"]},{ad:"İş ve belediye makineleri",urunler:["İş makinesi","Kar küreme makinesi","Tuz serici","Asfalt silindiri"]},{ad:"Gıda paketleme",urunler:["Ambalaj","Paketleme makinesi","Soğuk hava deposu"]}],firms:[{id:"f1",ad:"Örnek Tarım Makinaları",sehir:"Adana",sektor:"Tarım makineleri",urunler:["Yem karma makinesi","Römork","Sulama pompası"],pazar:["Türkiye","Gürcistan","Irak"]}],cur:"f1"};
-const KEY="firsat-radari-v2";
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||!Array.isArray(S.firms)||!S.firms.length)S=JSON.parse(JSON.stringify(DEF));
-for(const f of S.firms)if(!Array.isArray(f.pazar))f.pazar=["Türkiye"];
-for(const s of DEF.sektorler)if(!S.sektorler.some(x=>x.ad===s.ad))S.sektorler.push(JSON.parse(JSON.stringify(s)));
-/* Firmaya özel bağlantılar: sayfa #ad ile açılınca profil hazır yüklenir. Kaynak: firmanın kendi sitesi. */
-const PROFIL={
- tornado:{id:"p-tornado",ad:"Bull Tornado (Tornado Tarım Makineleri)",sehir:"Seyhan / Adana",sektor:"Tarım makineleri",urunler:["Benzinli çapa makinesi","Dizel çapa makinesi"],pazar:["Türkiye","Gürcistan","Azerbaycan","Irak"],bayiArar:true,kaynak:"https://tornadomakine.com/iletisim.html"}
+const msg=(a,dl)=>MSG[dl]({a:a.ad,f:F.firma,s:F.sehir,u:dl==="tr"?F.urun.join(", "):URUN[dl].join(dl==="ar"?"، ":", ")});
+const DIL={tr:"Türkçe",ka:"Gürcüce",en:"İngilizce",ar:"Arapça"};
+const HIBE=[
+ {id:"tardip",ad:"Deprem bölgesinde %90 makine hibesi (TARDİP)",son:new Date(2026,11,23,17,0),ulke:"Türkiye",kim:"11 ildeki tarımsal kooperatif ve birlikler",destek:"Makine alımında %90'a kadar, örgüt başına en fazla 1,2 milyon $",ne:"Adana, Osmaniye, Hatay, Gaziantep, Kahramanmaraş ve 6 ildeki kooperatifler önümüzdeki haftalarda toplu makine alacak. Desteklenenler arasında toprak işleme ve bahçe bakım makineleri var; çapa makinelerinizin listeye girip girmediği çağrı rehberinden kontrol edilmeli.",yer:"Başvuru: İl tarım ve orman müdürlüklerine elden",kaynak:"https://www.aa.com.tr/tr/ekonomi/deprem-bolgesi-ortak-makine-parki-kurulumu-icin-hibe-cagrisina-23-aralika-kadar-basvurulabilecek/4140639",
+  poly:[[35.0,37.45],[35.6,38.05],[37.3,38.6],[38.3,39.0],[39.7,38.95],[41.1,38.5],[41.2,37.6],[40.2,37.0],[38.5,36.75],[36.6,36.0],[36.1,35.85],[35.3,36.6]]},
+ {id:"rda",ad:"Gürcistan: çiftçiye %50 makine desteği",son:null,ulke:"Gürcistan",kim:"Gürcü çiftçiler, şirketler ve kooperatifler",destek:"Yatırımın %50'sine kadar, en fazla 2 milyon GEL",ne:"Gürcistan devleti çiftçinin makine yatırımının yarısına kadarını ödüyor. Çiftçi makineyi Tiflis'teki bayilerden alıyor; bu bayiler sizin için kapı.",yer:"Uygulayan: Kırsal Kalkınma Ajansı (RDA)",kaynak:"https://rda.gov.ge/en/articles/news/032836-agrotanadaphinansebis-sakhelmtsipho-programa-amoqmedda/",
+  poly:[[40.0,43.4],[41.6,43.2],[42.5,43.2],[43.8,42.75],[44.9,42.75],[45.7,42.5],[46.6,41.9],[46.4,41.45],[45.0,41.3],[44.0,41.2],[43.4,41.1],[42.5,41.45],[41.55,41.52],[41.65,42.2],[41.0,42.95]]}
+];
+const now=new Date();
+const live=HIBE.filter(h=>!h.son||h.son>now);
+const LAND={
+ tr:[[26.05,40.6],[26.2,41.7],[27.5,42.0],[28.9,41.3],[29.1,41.2],[30.3,41.2],[31.4,41.25],[32.3,41.7],[33.3,42.0],[34.9,42.05],[35.2,41.7],[36.3,41.3],[37.0,41.2],[38.3,40.95],[39.5,41.1],[40.6,41.0],[41.55,41.52],[42.5,41.45],[43.4,41.1],[43.6,40.7],[43.7,40.1],[44.8,39.7],[44.4,39.4],[44.2,38.9],[44.5,38.3],[44.3,37.7],[44.8,37.15],[44.2,37.0],[43.0,37.35],[42.35,37.1],[41.2,37.07],[40.2,37.1],[39.2,36.7],[38.2,36.9],[37.0,36.65],[36.7,36.8],[36.6,36.2],[36.15,35.85],[35.8,36.3],[36.1,36.75],[35.3,36.55],[34.6,36.8],[33.6,36.15],[32.5,36.1],[31.3,36.8],[30.6,36.85],[30.4,36.25],[29.6,36.2],[28.8,36.7],[27.9,36.7],[27.4,37.1],[27.2,37.9],[26.3,38.25],[26.8,39.4],[26.1,39.5],[26.4,40.1],[26.7,40.4],[27.3,40.4],[28.0,40.45],[29.0,40.4],[29.9,40.75],[29.4,40.85],[29.05,41.05],[28.0,41.0],[26.7,40.5]],
+ ge:[[40.0,43.4],[41.6,43.2],[42.5,43.2],[43.8,42.75],[44.9,42.75],[45.7,42.5],[46.6,41.9],[46.4,41.45],[45.0,41.3],[44.0,41.2],[43.4,41.1],[42.5,41.45],[41.55,41.52],[41.65,42.2],[41.0,42.95]],
+ am:[[43.4,41.1],[44.0,41.2],[45.0,41.3],[45.6,40.7],[46.6,39.6],[46.5,38.9],[46.0,38.9],[44.8,39.7],[43.7,40.1],[43.6,40.7]],
+ az:[[45.0,41.3],[46.4,41.45],[46.6,41.9],[47.3,41.5],[48.6,41.85],[49.5,40.6],[50.4,40.4],[49.5,40.2],[49.3,39.4],[48.9,38.9],[48.85,38.45],[48.0,38.9],[47.0,39.2],[46.6,39.6],[45.6,40.7]],
+ iq:[[42.35,37.1],[43.0,37.35],[44.2,37.0],[44.8,37.15],[45.3,36.0],[46.1,35.7],[45.5,34.6],[46.0,33.6],[47.5,32.4],[47.7,31.0],[48.6,29.95],[47.7,30.1],[47.1,29.0],[46.5,29.1],[44.7,29.2],[42.1,31.1],[41.4,31.4],[39.0,32.2],[39.3,32.5],[41.2,34.4],[41.0,35.4],[41.3,36.4]],
+ sy:[[36.6,36.2],[36.7,36.8],[37.0,36.65],[38.2,36.9],[39.2,36.7],[40.2,37.1],[41.2,37.07],[42.35,37.1],[41.3,36.4],[41.0,35.4],[41.2,34.4],[39.3,32.5],[39.0,32.2],[36.8,32.3],[35.9,32.7],[35.6,33.3],[36.4,34.6],[35.9,35.2],[36.15,35.85]],
+ ir:[[44.8,37.15],[44.3,37.7],[44.5,38.3],[44.2,38.9],[44.4,39.4],[44.8,39.7],[46.0,38.9],[46.5,38.9],[47.4,39.4],[48.0,38.9],[48.85,38.45],[49.0,37.6],[50.3,37.1],[52,36.7],[54,36.9],[54,28],[48.6,29.95],[47.7,31.0],[47.5,32.4],[46.0,33.6],[45.5,34.6],[46.1,35.7],[45.3,36.0]],
+ ru:[[36.6,45.2],[37.5,44.7],[39.0,44.3],[40.0,43.4],[41.0,42.95],[41.6,43.2],[42.5,43.2],[43.8,42.75],[44.9,42.75],[45.7,42.5],[46.6,41.9],[47.3,41.5],[48.6,41.85],[47.6,43.0],[47.5,45.0],[48.5,46.5],[49,48],[34,48],[34,46]],
+ ea:[[51.3,48],[53.0,45.3],[51.3,43.5],[52.5,42.5],[52.8,41.5],[53.0,40.0],[53.9,37.4],[54,36.9],[56,36.9],[56,48]],
+ bg:[[20,44.6],[28.6,44.6],[27.9,43.2],[27.5,42.0],[26.2,41.7],[26.05,40.6],[24.0,40.8],[22.5,40.5],[20,40.5]],
+ cy:[[32.3,35.1],[33.0,35.4],[34.6,35.7],[34.0,35.0],[33.0,34.6],[32.4,34.7]],
+ so:[[35.6,33.3],[35.1,33.1],[34.3,31.3],[34.0,28.0],[48.8,28.0],[48.6,29.95],[47.7,30.1],[47.1,29.0],[46.5,29.1],[44.7,29.2],[42.1,31.1],[41.4,31.4],[39.0,32.2],[36.8,32.3],[35.9,32.7]]
 };
-const profilYukle=()=>{const p=PROFIL[decodeURIComponent(location.hash.slice(1)).toLocaleLowerCase("tr")];if(!p)return false;
- if(!S.firms.some(f=>f.id===p.id))S.firms.push(JSON.parse(JSON.stringify(p)));
- S.cur=p.id;return true};
-profilYukle();
-let tab="uyan",mod="hepsi";
+const HOT={tr:1,ge:1,az:1,iq:1};
+const NAME=[["Türkiye",34.2,39.4],["Gürcistan",43.2,42.35],["Azerbaycan",47.9,40.35],["Irak",43.6,33.4],["Suriye",38.5,35.0],["İran",48.5,34.6],["Ermenistan",44.7,40.35]];
+const CITY=[["Konya",32.48,37.87],["Adana",35.32,37.0],["Gaziantep",37.38,37.06],["Tiflis",44.79,41.72],["Erbil",44.01,36.19],["Bakü",49.87,40.41]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const low=s=>String(s).toLocaleLowerCase("tr").trim();
-const F=()=>S.firms.find(f=>f.id===S.cur)||S.firms[0];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$("saved").textContent="Kaydedildi"}catch(e){$("saved").textContent="Bu tarayıcıda kaydedilemedi, sayfa açık kaldıkça çalışır"}};
-const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const W0=new Date(now.getFullYear(),now.getMonth(),1),W1=new Date(now.getFullYear()+1,now.getMonth(),1);
-const live=x=>x.tarih?x.tarih>=today:(!x.bit||x.bit>=today);
-/* "makine", "ekipman" gibi genel kelimeler tek başına eşleşme saymaz: her ürün adında geçtikleri için her kaydı "uygun" gösterirler. */
-const GENEL=new Set(["makine","makinesi","makineleri","ekipman","alet","aletleri"]);
-const urunHit=x=>{const u=F().urunler.map(low);return x.et.map(low).filter(e=>!GENEL.has(e)).some(e=>u.some(p=>p.includes(e)||e.includes(p)))};
-const hit=x=>urunHit(x)&&F().pazar.includes(x.ulke);
-/* Bayi arayan firma için: hedef ülkesindeki, traktör ve tarım makinesi satan bayi/distribütörler "bayi adayı" olur. Ürünü sattıkları anlamına gelmez. */
-const bayiTur=a=>/bayi|distrib/i.test(a.tur);
-const aday=a=>!!F().bayiArar&&!hit(a)&&a.et&&bayiTur(a)&&a.et.includes("traktör")&&F().pazar.includes(a.ulke);
-const inMod=x=>mod==="hepsi"||(mod==="ic"?x.ulke==="Türkiye":x.ulke!=="Türkiye");
-const pos=d=>Math.max(0,Math.min(100,(d-W0)/(W1-W0)*100));
-const LT=()=>T.filter(live),LG=()=>G.filter(live);
-
-const pack=(items,w)=>{const ends=[];return items.map(it=>{const l=it.l,r=l+w(it);let i=ends.findIndex(e=>e<=l);if(i<0){i=ends.length;ends.push(0)}ends[i]=r+.5;return{...it,row:i}})};
-const lane=(id,label,items,cls,go)=>{
- const el=$(id);const rows=items.reduce((m,x)=>Math.max(m,x.row+1),1);
- el.style.height=(24+rows*36)+"px";
- el.innerHTML=`<em>${label}</em>`+(items.length?"":`<span class="note" style="position:absolute;left:8px;top:24px">Bu görünümde açık kayıt yok</span>`)+items.map(x=>`<button class="bar ${cls} ${hit(x.o)?"":"off"}" data-go="${go}" style="left:${x.l}%;top:${20+x.row*36}px;width:${x.w}%" title="${esc(x.o.ulke+": "+x.o.ad)}">${esc(x.o.ulke==="Türkiye"?x.o.ad:x.o.ulke+": "+x.o.ad)}</button>`).join("");
+const TRA=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+$("today").textContent=now.getDate()+" "+TRA[now.getMonth()]+" "+now.getFullYear();
+let filt="hepsi",sel=null;
+const vis=a=>filt==="hepsi"||a.ulke===filt;
+const s=$("map"),fig=$("fig"),tip=$("tip");
+let P=null,CL=[];
+const draw=()=>{
+ const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+ const narrow=W<620;
+ const b=narrow?{x0:30.6,x1:46.6,y0:34.6,y1:43.6}:{x0:28.2,x1:50.6,y0:32.6,y1:44.2};
+ const k=Math.cos(38*Math.PI/180);
+ const sx=W/((b.x1-b.x0)*k),sy=H/(b.y1-b.y0),sc=Math.min(sx,sy);
+ const ox=(W-(b.x1-b.x0)*k*sc)/2,oy=(H-(b.y1-b.y0)*sc)/2+(narrow?18:10);
+ P=(lon,lat)=>[ox+(lon-b.x0)*k*sc,oy+(b.y1-lat)*sc];
+ const path=pts=>"M"+pts.map(p=>P(p[0],p[1]).map(v=>v.toFixed(1)).join(",")).join("L")+"Z";
+ let g=`<defs><radialGradient id="hz"><stop offset="0" stop-color="#5fd08a" stop-opacity=".5"/><stop offset="1" stop-color="#5fd08a" stop-opacity=".12"/></radialGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+ for(const k2 in LAND)g+=`<path d="${path(LAND[k2])}" fill="${HOT[k2]?"#2b6b45":"#1a3a28"}" stroke="${HOT[k2]?"#5c9c74":"#2c4e3a"}" stroke-width="1"/>`;
+ for(let i=0;i<14;i++){const lon=28+i*2;const[x]=P(lon,40);g+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#ffffff" stroke-opacity=".035"/>`}
+ for(const h of live)g+=`<path d="${path(h.poly)}" fill="url(#hz)" stroke="#5fd08a" stroke-width="1.5" stroke-dasharray="5 4" class="hz" data-h="${h.id}" style="cursor:pointer"/>`;
+ const fs=narrow?11:13;
+ for(const[n,lo,la]of NAME){const[x,y]=P(lo,la);if(x<20||x>W-20||y<40||y>H-20)continue;g+=`<text x="${x}" y="${y}" fill="#cfe2d5" fill-opacity="${HOT[{"Türkiye":"tr","Gürcistan":"ge","Azerbaycan":"az","Irak":"iq"}[n]]?.75:.35}" font-size="${fs+1}" font-weight="700" text-anchor="middle" letter-spacing=".04em" font-family="Inter">${n.toLocaleUpperCase("tr")}</text>`}
+ const[hx,hy]=P(...F.ll);
+ for(const a of A){if(!vis(a))continue;const[x,y]=P(...a.ll);g+=`<path d="M${hx},${hy} Q${(hx+x)/2},${Math.min(hy,y)-Math.hypot(x-hx,y-hy)*.25} ${x},${y}" fill="none" stroke="#f2b630" stroke-opacity="${sel===a?.8:.13}" stroke-width="${sel===a?2:1}"/>`}
+ for(const[n,lo,la]of CITY){const[x,y]=P(lo,la);if(x<0||x>W||y<0||y>H)continue;g+=`<text x="${x+9}" y="${y-9}" fill="#fff" fill-opacity=".85" font-size="${fs}" font-weight="600" font-family="Inter" paint-order="stroke" stroke="#0b2216" stroke-width="3">${n}</text>`}
+ const r=narrow?5.5:6.5,R=narrow?15:17;CL=[];
+ A.forEach((a,i)=>{if(!vis(a))return;const[x,y]=P(...a.ll);let c=CL.find(c=>Math.hypot(c.x-x,c.y-y)<R);if(c){c.m.push(i);c.x=(c.x*(c.m.length-1)+x)/c.m.length;c.y=(c.y*(c.m.length-1)+y)/c.m.length}else CL.push({x,y,m:[i]})});
+ CL.forEach((c,j)=>{const one=c.m.length===1,a=A[c.m[0]],on=one?sel===a:c.m.includes(A.indexOf(sel));const rr=one?r:r+5+Math.min(c.m.length,8);
+  g+=`<g class="dot ${on?"sel":""}" data-c="${j}" tabindex="0" role="button" aria-label="${esc(one?a.ad:c.m.length+" bayi: "+a.sehir)}"><circle class="halo" cx="${c.x}" cy="${c.y}" r="${rr}" fill="#f2b630" style="animation-delay:${(j%7)*.33}s"/><circle class="core" cx="${c.x}" cy="${c.y}" r="${rr}" fill="#f2b630" stroke="#0b2216" stroke-width="1.5"/>${one?"":`<text x="${c.x}" y="${c.y+4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#2a1d00" font-family="Inter" pointer-events="none">${c.m.length}</text>`}<circle cx="${c.x}" cy="${c.y}" r="${Math.max(rr,13)}" fill="transparent"/></g>`});
+ g+=`<g><circle cx="${hx}" cy="${hy}" r="15" fill="#ff7a59" fill-opacity=".25"/><circle cx="${hx}" cy="${hy}" r="7.5" fill="#ff7a59" stroke="#fff" stroke-width="2"/><text x="${hx-12}" y="${hy+26}" fill="#ffd3c6" font-size="${fs}" font-weight="700" font-family="Inter" paint-order="stroke" stroke="#0b2216" stroke-width="3">Fabrikanız</text></g>`;
+ s.innerHTML=g;
 };
-const cal=()=>{
- $("months").innerHTML=Array.from({length:12},(_,i)=>{const d=new Date(W0.getFullYear(),W0.getMonth()+i,1);return `<span>${TR_AY[d.getMonth()]}${d.getMonth()===0||i===0?" "+String(d.getFullYear()).slice(2):""}</span>`}).join("");
- const t=LT().filter(inMod).map(o=>{const l=pos(o.tarih);return{o,l:Math.max(0,l-0.5),w:Math.min(22,100-l)}}).sort((a,b)=>a.l-b.l);
- lane("laneT","Kamu ihaleleri (son teklif günü)",pack(t,x=>x.w),"t","ihale");
- const g=LG().filter(inMod).map(o=>{const l=pos(o.bas<W0?W0:o.bas),r=o.bit?pos(o.bit):100;return{o,l,w:Math.max(r-l,3)}}).sort((a,b)=>a.l-b.l);
- lane("laneG","Destek programları",pack(g,x=>Math.max(x.w,15)),"g","hibe");
- const old=$("cal").querySelector(".today");if(old)old.remove();
- const d=document.createElement("div");d.className="today";d.style.left=pos(today)+"%";d.innerHTML=pos(today)<12?"<i style=\"right:auto;left:6px\">Bugün</i>":"<i>Bugün</i>";$("cal").appendChild(d);
-};
-const why=x=>hit(x)?'<span class="tag ok">Size uygun</span>':!urunHit(x)?'<span class="tag">Ürününüze uymuyor</span>':'<span class="tag">Hedef ülkeniz değil</span>';
-const kalan=d=>{const n=Math.round((d-today)/864e5);return n===0?"Bugün son gün":n+" gün kaldı"};
-const ct=rows=>`<div class="ct">${rows.filter(r=>r[1]).map(([k,v,h])=>`<span><b>${esc(k)}</b>${h?`<a href="${h}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</span>`).join("")}</div>`;
-const tCard=t=>`<div class="card ${hit(t)?"hit":""}">${why(t)}<span class="tag ul">${esc(t.ulke)}</span><span class="tag open">${kalan(t.tarih)}</span><h4>${esc(t.ad)}</h4><div class="meta"><span><b>Alıcı:</b> ${esc(t.kurum)}</span><span><b>İhale:</b> ${fmt(t.tarih)}, ${esc(t.saat)}</span></div><p>${esc(t.detay)}</p>${ct(t.ilet.map(r=>[r[0],r[1]]).concat([["Kaynak","İlan metni",t.kaynak]]))}</div>`;
-const gCard=g=>`<div class="card ${hit(g)?"hit":""}">${why(g)}<span class="tag ul">${esc(g.ulke)}</span><span class="tag open">${g.bit?kalan(g.bit):"Başvuru açık görünüyor, kaynaktan kontrol edin"}</span><h4>${esc(g.ad)}</h4><div class="meta"><span><b>Kim alır:</b> ${esc(g.kim)}</span><span><b>Destek:</b> ${esc(g.oran)}</span><span><b>Başlangıç:</b> ${fmt(g.bas)}</span></div><p>${esc(g.detay)}</p>${ct(g.ilet.concat([["Kaynak","Program duyurusu",g.kaynak]]))}</div>`;
-const adayNot='<p class="note">Bayi adayı: çiftçiye traktör ve tarım makinesi satan bir satış noktası. Ürünlerinizi sattığı kaynakta yazmıyor; tanışma mesajıyla sorabilirsiniz.</p>';
-const aCard=a=>{const i=A.indexOf(a),d=aday(a);return `<div class="card ${hit(a)?"hit":d?"aday":""}">${d?'<span class="tag aday">Bayi adayı</span>':why(a)}<span class="tag ul">${esc(a.ulke)}</span><span class="tag">${esc(a.tur)}</span><h4>${esc(a.ad)}</h4><div class="meta"><span><b>Şehir:</b> ${esc(a.sehir)}</span></div><p>${esc(a.ne)}</p>${d?adayNot:""}${ct([["Telefon",a.tel],["E-posta",a.mail],["Web",a.web,a.web?"https://"+a.web:""],["Adres",a.adres],["Kaynak","Bilginin alındığı sayfa",a.kaynak]])}${bayiTur(a)?`<button class="btn msgbtn" data-msg="${i}" aria-expanded="${acik.has(i)}">Tanışma mesajı</button>${acik.has(i)?msgKutu(a,i):""}`:""}</div>`};
-const puan=x=>hit(x)?2:A.includes(x)&&aday(x)?1:0;
-const sortHit=a=>[...a].filter(inMod).sort((x,y)=>puan(y)-puan(x));
-
-/* Tanışma mesajı: alıcının dilinde kısa metin + Türkçe karşılığı. Firma adı, şehri ve ürünleri profilden gelir. */
-const acik=new Set();
-const DIL={"Türkiye":"tr","Gürcistan":"ka","Azerbaycan":"az","Irak":"ar"};
-const URUN_CEV={
- "benzinli çapa makinesi":{ka:"ბენზინის კულტივატორი",az:"benzinli motokultivator",ar:"عزّاقة تعمل بالبنزين"},
- "dizel çapa makinesi":{ka:"დიზელის კულტივატორი",az:"dizel motokultivator",ar:"عزّاقة تعمل بالديزل"},
- "çapa makinesi":{ka:"კულტივატორი",az:"motokultivator",ar:"عزّاقة"},
- "tarım aletleri":{ka:"სასოფლო-სამეურნეო იარაღები",az:"kənd təsərrüfatı alətləri",ar:"أدوات زراعية"},
- "traktör":{ka:"ტრაქტორი",az:"traktor",ar:"جرّار زراعي"},
- "yem karma makinesi":{ka:"საკვების შემრევი მანქანა",az:"yem qarışdıran maşın",ar:"خلّاطة أعلاف"},
- "römork":{ka:"მისაბმელი",az:"qoşqu",ar:"مقطورة زراعية"},
- "pulluk":{ka:"გუთანი",az:"kotan",ar:"محراث"},
- "sulama pompası":{ka:"სარწყავი ტუმბო",az:"suvarma nasosu",ar:"مضخة ري"},
- "kurutma makinesi":{ka:"საშრობი დანადგარი",az:"qurutma maşını",ar:"مجفّف زراعي"},
- "ilaçlama makinesi":{ka:"შესაწამლი აპარატი",az:"dərmanlama maşını",ar:"رشّاشة مبيدات"},
- "hasat makinesi":{ka:"მოსავლის ამღები მანქანა",az:"məhsulyığan maşın",ar:"آلة حصاد"}
-};
-/* İngilizce: Kürdistan bölgesindeki alıcılar için (kayıtta dil:"en") */
-const URUN_EN={"benzinli çapa makinesi":"petrol rotary tiller (motor hoe)","dizel çapa makinesi":"diesel rotary tiller (motor hoe)","çapa makinesi":"rotary tiller (motor hoe)","tarım aletleri":"agricultural implements","traktör":"tractor","yem karma makinesi":"feed mixer","römork":"farm trailer","pulluk":"plough","sulama pompası":"irrigation pump","kurutma makinesi":"dryer","ilaçlama makinesi":"crop sprayer","hasat makinesi":"harvester"};
-for(const k in URUN_EN)URUN_CEV[k].en=URUN_EN[k];
-const dilOf=a=>a.dil||DIL[a.ulke]||"tr";
-const urunDil=(u,dl)=>dl==="tr"?u:(URUN_CEV[low(u)]||{})[dl]||u;
-const MSG={
- tr:(o)=>`Merhaba ${o.alici},\n\nBiz ${o.firma}, ${o.sehir} merkezli bir üreticiyiz. Ürettiklerimiz: ${o.urun}. Ürünlerimizi bölgenizde sizin aracılığınızla satmak istiyoruz. İlgilenirseniz ürün bilgilerimizi ve fiyatlarımızı gönderebiliriz.\n\nİlgilenmiyorsanız bu mesajı yanıtlamanız yeterli.\n\n${o.firma}`,
- ka:(o)=>`გამარჯობა, ${o.alici}!\n\nჩვენ ვართ ${o.firma}, მწარმოებელი კომპანია (${o.sehir}, თურქეთი). ჩვენი პროდუქცია: ${o.urun}. გვსურს ჩვენი პროდუქციის გაყიდვა თქვენს რეგიონში თქვენი მეშვეობით. თუ დაინტერესდებით, გამოგიგზავნით ინფორმაციას პროდუქციისა და ფასების შესახებ.\n\nთუ არ ხართ დაინტერესებული, საკმარისია ამ შეტყობინებას უპასუხოთ.\n\n${o.firma}`,
- az:(o)=>`Salam, ${o.alici}!\n\nBiz ${o.firma}, mərkəzi ${o.sehir} (Türkiyə) şəhərində yerləşən istehsalçı şirkətik. Məhsullarımız: ${o.urun}. Məhsullarımızı bölgənizdə sizin vasitənizlə satmaq istəyirik. Maraqlansanız, məhsullar və qiymətlər barədə məlumat göndərə bilərik.\n\nMaraqlanmırsınızsa, bu mesaja cavab verməyiniz kifayətdir.\n\n${o.firma}`,
- en:(o)=>`Dear ${o.alici},\n\nWe are ${o.firma}, a manufacturer based in ${o.sehir}, Türkiye. Our products: ${o.urun}. We would like to sell our products in your region through your company. If you are interested, we would be glad to send you product information and prices.\n\nIf you are not interested, a short reply to this message is enough.\n\n${o.firma}`,
- ar:(o)=>`مرحباً ${o.alici}،\n\nنحن ${o.firma}، شركة مصنّعة مقرّها ${o.sehir} (تركيا). منتجاتنا: ${o.urun}. نرغب في بيع منتجاتنا في منطقتكم عن طريقكم. إذا كان لديكم اهتمام، يسعدنا إرسال معلومات المنتجات والأسعار.\n\nإذا لم يكن لديكم اهتمام، يكفي أن تردّوا على هذه الرسالة.\n\n${o.firma}`
-};
-const msgMetin=(a,dl)=>{const f=F();return MSG[dl]({alici:a.ad,firma:f.ad||"[Firma adı]",sehir:f.sehir||"[Şehir]",urun:f.urunler.length?f.urunler.map(u=>urunDil(low(u),dl)).join(dl==="ar"?"، ":", "):"[Ürünler]"})};
-const msgKutu=(a,i)=>{const dl=dilOf(a),rtl=dl==="ar";
- return `<div class="msg"><pre lang="${dl}" dir="${rtl?"rtl":"ltr"}">${esc(msgMetin(a,dl))}</pre>${dl==="tr"?"":`<div class="tr"><b>Türkçesi:</b><pre>${esc(msgMetin(a,"tr"))}</pre></div>`}<div class="row"><button class="btn" data-kopya="${i}">Kopyala</button><span class="note" id="kop-${i}" role="status"></span></div>${dl==="tr"?"":'<p class="note">Çeviri otomatik hazırlandı; göndermeden önce dili bilen birine okutmanız iyi olur.</p>'}</div>`};
-const kopyala=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent="Kopyalandı"}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();el.textContent=ok?"Kopyalandı":"Kopyalanamadı, metni seçip kopyalayın"}};
-const none=`<div class="empty">Şu an ürünlerinize ve ülkelerinize uyan açık ilan veya alıcı yok. Başka ülke seçin ya da ürün adını kısaltın. Fırsat Radarı yeni kayıt ekledikçe burada görünür.</div>`;
-const uyan=()=>{const f=F();if(!f.urunler.length)return `<div class="empty">Soldan en az bir ürün seçin.</div>`;if(!f.pazar.length)return `<div class="empty">Soldan en az bir ülke seçin.</div>`;
- const il=LT().filter(x=>inMod(x)&&hit(x)).map(tCard).concat(LG().filter(x=>inMod(x)&&hit(x)).map(gCard)),al=A.filter(x=>inMod(x)&&hit(x)).map(aCard),ad=A.filter(x=>inMod(x)&&aday(x)).map(aCard);
- return il.length+al.length+ad.length?(il.length?`<h3 style="font-size:18px;margin:0 0 10px">Açık ilan ve programlar</h3>${il.join("")}`:"")+(al.length?`<h3 style="font-size:18px;margin:18px 0 10px">Size uygun alıcılar</h3>${al.join("")}`:"")+(ad.length?`<h3 style="font-size:18px;margin:18px 0 10px">Bayi adayları</h3><p class="note" style="margin:-4px 0 10px">Yeni bayi aradığınız için, hedef ülkelerinizde çiftçiye makine satan bayi ve distribütörler.</p>${ad.join("")}`:""):none};
-const rehber=()=>{const list=(F().pazar.length?F().pazar:ULKE).filter(u=>mod==="hepsi"||(mod==="ic")===(u==="Türkiye"));if(!list.length)return `<div class="empty">Bu görünümde seçili ülke yok.</div>`;return list.map(u=>{const r=REH[u];return `<div class="card"><span class="tag ul">${esc(u)}</span><h4>${esc(u)}'de nasıl satılır?</h4><p>${esc(r.s)}</p><ul>${r.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note">${r.l.map(([a,h])=>`<a href="${h}" target="_blank" rel="noopener">${esc(a)}</a>`).join(" · ")}</p></div>`}).join("")};
-const rapor=()=>{
- const f=F();
- const li=(a,b)=>a.length?`<ol>${a.join("")}</ol>`:`<p class="note">${b}</p>`;
- const sec=f.pazar.map(u=>{const th=LT().filter(x=>x.ulke===u&&hit(x)),gh=LG().filter(x=>x.ulke===u&&hit(x)),ah=A.filter(x=>x.ulke===u&&(hit(x)||aday(x)));
-  return `<h4>${esc(u)}</h4>${li(th.map(t=>`<li>Açık ihale: <b>${esc(t.ad)}</b>, ${esc(t.kurum)}, son gün ${fmt(t.tarih)}.</li>`).concat(gh.map(g=>`<li>Destek programı: <b>${esc(g.ad)}</b> (${esc(g.oran)}).</li>`)).concat(ah.map(a=>`<li>${aday(a)?"Bayi adayı":"Alıcı"}: <b>${esc(a.ad)}</b> (${esc(a.tur)}, ${esc(a.sehir)}) · ${esc(a.tel)}${a.mail?" · "+esc(a.mail):""}</li>`)),"Bu ülkede şu an ürünlerinize uyan açık kayıt yok.")}`}).join("");
- return `<div class="rep"><div class="rep-h"><h3>${esc(f.ad||"Firmanız")} için fırsat raporu</h3><div>${fmt(today)} · ${esc(f.sehir||"Şehir girilmedi")} · ${esc(f.sektor)} · Ürünler: ${esc(f.urunler.join(", ")||"seçilmedi")}</div></div><div class="rep-b">
- ${sec||'<p class="note">Soldan en az bir ülke seçin.</p>'}
- <h4>Önerilen adımlar</h4><ol><li>Listedeki bayi ve distribütörlere kısa bir tanıtım ve fiyat listesi gönderin; e-postası olmayanlara telefon veya WhatsApp ile ulaşın.</li><li>Gürcistan'da devlet, çiftçinin makine yatırımının yarısına kadarını karşılıyor: bayilere bunu satış argümanı olarak hatırlatın.</li><li>Türkiye'de EKAP ve e-imza, Azerbaycan'da ASAN İmza, Irak'ta UNGM kaydını önceden tamamlayın; ihale çıktığında hazır olun.</li></ol>
- <p class="note" style="margin-top:16px">Her ay güncel raporu almak için Fırsat Radarı ile iletişime geçin.</p>
- </div></div>`};
-const form=()=>{
- const f=F();
- $("firmSel").innerHTML=S.firms.map(x=>`<option value="${esc(x.id)}" ${x.id===f.id?"selected":""}>${esc(x.ad||"Adsız firma")}</option>`).join("");
- $("fAd").value=f.ad;$("fSehir").value=f.sehir;
- if(!S.sektorler.some(s=>s.ad===f.sektor))f.sektor=S.sektorler[0].ad;
- $("fSektor").innerHTML=S.sektorler.map(s=>`<option ${s.ad===f.sektor?"selected":""}>${esc(s.ad)}</option>`).join("");
- const sek=S.sektorler.find(s=>s.ad===f.sektor);
- const list=[...new Set([...sek.urunler,...f.urunler])];
- $("chips").innerHTML=list.map(u=>`<button class="chip" data-u="${esc(u)}" aria-pressed="${f.urunler.includes(u)}">${esc(u)}</button>`).join("");
- $("pazar").innerHTML=ULKE.map(u=>`<button class="chip c" data-c="${esc(u)}" aria-pressed="${f.pazar.includes(u)}">${esc(u)}</button>`).join("");
- $("delFirm").style.display=S.firms.length>1?"":"none";
-};
-const render=()=>{
- const f=F();
- $("title").textContent=(f.ad?f.ad+" için":"Firmanız için")+" açık ilanlar, destekler ve alıcılar";
- $("kT").textContent=LT().filter(hit).length+LG().filter(hit).length;$("kG").textContent=A.filter(x=>hit(x)||aday(x)).length;$("kC").textContent=f.pazar.length;
- for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.m===mod);
- for(const k of ["uyan","ihale","hibe","alici","rehber","rapor"])$("tab-"+k).setAttribute("aria-selected",k===tab);
- const em=t=>`<div class="empty">${t}</div>`;
- $("pane").innerHTML=tab==="uyan"?uyan():tab==="ihale"?(sortHit(LT()).map(tCard).join("")||em("Bu görünümde açık ihale yok. Tarihi geçen ilanlar gizlenir.")):tab==="hibe"?(sortHit(LG()).map(gCard).join("")||em("Bu görünümde açık destek programı yok.")):tab==="alici"?(sortHit(A).map(aCard).join("")||em("Bu görünümde kayıtlı alıcı yok.")):tab==="rehber"?rehber():rapor();
- cal();
-};
-const all=()=>{form();render()};
-
-$("fAd").addEventListener("input",e=>{F().ad=e.target.value;save();render();const o=$("firmSel").selectedOptions[0];if(o)o.textContent=e.target.value||"Adsız firma"});
-$("fSehir").addEventListener("input",e=>{F().sehir=e.target.value;save();render()});
-$("fSektor").addEventListener("change",e=>{F().sektor=e.target.value;save();all()});
-$("firmSel").addEventListener("change",e=>{S.cur=e.target.value;save();all()});
-$("newFirm").addEventListener("click",()=>{const id="f"+Date.now();S.firms.push({id,ad:"",sehir:"",sektor:S.sektorler[0].ad,urunler:[],pazar:["Türkiye"]});S.cur=id;save();all();$("fAd").focus()});
-$("delFirm").addEventListener("click",()=>{if(S.firms.length<2)return;S.firms=S.firms.filter(x=>x.id!==S.cur);S.cur=S.firms[0].id;save();all()});
-const addSek=()=>{const v=$("newSek").value.trim();if(!v)return;if(!S.sektorler.some(s=>low(s.ad)===low(v)))S.sektorler.push({ad:v,urunler:[]});F().sektor=S.sektorler.find(s=>low(s.ad)===low(v)).ad;$("newSek").value="";save();all()};
-const addUrun=()=>{const v=$("newUrun").value.trim();if(!v)return;const f=F(),sek=S.sektorler.find(s=>s.ad===f.sektor);if(!sek.urunler.some(u=>low(u)===low(v)))sek.urunler.push(v);if(!f.urunler.some(u=>low(u)===low(v)))f.urunler.push(v);$("newUrun").value="";save();all()};
-$("addSek").addEventListener("click",addSek);
-$("addUrun").addEventListener("click",addUrun);
-$("newSek").addEventListener("keydown",e=>{if(e.key==="Enter")addSek()});
-$("newUrun").addEventListener("keydown",e=>{if(e.key==="Enter")addUrun()});
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const kalan=d=>{const ms=d-now;return{g:Math.floor(ms/864e5),s:Math.floor(ms/36e5)%24}};
+const hibeHTML=h=>{let cd="";if(h.son){const k=kalan(h.son);cd=`<div class="cd"><div><b>${k.g}</b><span>gün</span></div><div><b>${k.s}</b><span>saat</span></div><div style="flex:1;text-align:left;background:#22583a"><span style="color:#d9efe0">Son başvuru</span><br><b style="font-size:16px;color:#fff">23 Aralık, 17.00</b></div></div>`}
+ return `<div class="tg"><span class="t g">Açık destek</span><span class="t">${esc(h.ulke)}</span>${h.son?'<span class="t hot">Süre daralıyor</span>':""}</div><h3>${esc(h.ad)}</h3>${cd}<dl><dt>Kim alır</dt><dd>${esc(h.kim)}</dd><dt>Destek</dt><dd>${esc(h.destek)}</dd></dl><p>${esc(h.ne)}</p><p class="note" style="color:#56635b">${esc(h.yer)} · <a href="${h.kaynak}" target="_blank" rel="noopener">Kaynak</a></p>`};
+const aliciHTML=a=>`<div class="tg"><span class="t c">Bayi adayı</span><span class="t">${esc(a.ulke)}</span><span class="t">${esc(a.tur)}</span></div><h3>${esc(a.ad)}</h3><p>${esc(a.ne)}</p><dl><dt>Şehir</dt><dd>${esc(a.sehir)}</dd><dt>Telefon</dt><dd>${esc(a.tel)}</dd>${a.mail?`<dt>E-posta</dt><dd>${esc(a.mail)}</dd>`:""}</dl><div class="row"><button class="btn" data-m="${A.indexOf(a)}">Tanışma mesajı (${DIL[a.dil]})</button><button class="btn ghost" data-back>Öne çıkanlar</button></div><p class="note" style="color:#56635b;margin-top:10px"><a href="${a.kaynak}" target="_blank" rel="noopener">Bilginin kaynağı</a></p>`;
+const home=()=>{$("panel").innerHTML=live.length?hibeHTML(live[0])+(live[1]?`<div class="row"><button class="btn ghost" data-h="${live[1].id}">${esc(live[1].ad)} →</button></div>`:""):`<h3>Haritadan bir bayi seçin</h3><p>Her nokta, iletişim bilgisi ve hazır mesajı olan bir alıcı.</p>`};
+const showA=a=>{sel=a;$("panel").innerHTML=aliciHTML(a);draw();for(const el of document.querySelectorAll(".it"))el.classList.toggle("on",el.dataset.i==A.indexOf(a))};
+const showC=c=>{if(c.m.length===1){showA(A[c.m[0]]);return}sel=null;const l=c.m.map(i=>A[i]);$("panel").innerHTML=`<div class="tg"><span class="t c">${l.length} bayi adayı</span><span class="t">${esc(l[0].ulke)}</span></div><h3>${esc(l[0].bolge)}</h3><div style="margin-top:8px">${l.map(a=>`<button class="pi" data-show2="${A.indexOf(a)}"><b>${esc(a.ad)}</b><span>${esc(a.sehir)}</span></button>`).join("")}</div><div class="row"><button class="btn ghost" data-back>Öne çıkanlar</button></div>`;draw()};
+const showH=id=>{sel=null;const h=live.find(x=>x.id===id);if(h)$("panel").innerHTML=hibeHTML(h)+(live.length>1?`<div class="row"><button class="btn ghost" data-h="${live.find(x=>x.id!==id).id}">${esc(live.find(x=>x.id!==id).ad)} →</button></div>`:"");draw()};
+$("kday").textContent=live.find(h=>h.id==="tardip")?kalan(live.find(h=>h.id==="tardip").son).g:"—";
+const ORD=["Çukurova ve Hatay","Gaziantep ve Kahramanmaraş","Konya","Gürcistan","Irak"];
+$("groups").innerHTML=ORD.map(b=>{const l=A.filter(a=>a.bolge===b);return `<section class="grp"><h3>${b}<span>${l.length} bayi</span></h3>${l.map(a=>`<div class="it" data-i="${A.indexOf(a)}"><div><b>${esc(a.ad)}</b><small>${esc(a.sehir)}${a.marka?" · "+esc(a.marka)+" bayisi":""}</small><small>${esc(a.tel.split(" · ")[0])}${a.mail?" · "+esc(a.mail):""}</small></div><div class="act"><button class="sm" data-show="${A.indexOf(a)}">Haritada</button><button class="sm y" data-m="${A.indexOf(a)}">Mesaj</button></div></div>`).join("")}</section>`}).join("");
+const dlg=$("dlg");
+const openMsg=i=>{const a=A[i];$("dt").textContent=a.ad;$("dsub").textContent=a.sehir+" · "+DIL[a.dil];
+ const m=msg(a,a.dil),rtl=a.dil==="ar";
+ $("db").innerHTML=`<pre dir="${rtl?"rtl":"ltr"}" lang="${a.dil}">${esc(m)}</pre>${a.dil==="tr"?"":`<div class="note">Türkçesi</div><pre>${esc(msg(a,"tr"))}</pre>`}<div class="row" style="margin-top:0"><button class="btn" id="cp">Mesajı kopyala</button><span class="note" id="cps" role="status"></span></div>${a.mail?`<p class="note">Gönderilecek adres: ${esc(a.mail)}</p>`:`<p class="note">E-posta adresi yok; telefon veya WhatsApp ile: ${esc(a.tel)}</p>`}${a.dil==="tr"?"":'<p class="note">Çeviri otomatik hazırlandı; göndermeden önce dili bilen birine okutun.</p>'}`;
+ $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(m);$("cps").textContent="Kopyalandı"}catch(e){$("cps").textContent="Kopyalanamadı, metni seçip kopyalayın"}};
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")};
+$("dx").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 document.addEventListener("click",e=>{
- const c=e.target.closest("[data-u]");if(c){const f=F(),u=c.dataset.u;f.urunler=f.urunler.includes(u)?f.urunler.filter(x=>x!==u):[...f.urunler,u];save();all();return}
- const k=e.target.closest("[data-c]");if(k){const f=F(),u=k.dataset.c;f.pazar=f.pazar.includes(u)?f.pazar.filter(x=>x!==u):[...f.pazar,u];save();all();return}
- const g=e.target.closest("[data-msg]");if(g){const i=+g.dataset.msg;acik.has(i)?acik.delete(i):acik.add(i);render();return}
- const kp=e.target.closest("[data-kopya]");if(kp){const i=+kp.dataset.kopya,a=A[i];kopyala(msgMetin(a,dilOf(a)),$("kop-"+i));return}
- const m=e.target.closest("[data-m]");if(m){mod=m.dataset.m;render();return}
- const b=e.target.closest("[data-go]");if(b){tab=b.dataset.go;render();$("pane").scrollIntoView({behavior:"smooth",block:"start"});return}
- const t=e.target.closest(".tab");if(t){tab=t.id.slice(4);render()}
+ const d=e.target.closest(".dot");if(d){showC(CL[+d.dataset.c]);return}
+ const m=e.target.closest("[data-m]");if(m){openMsg(+m.dataset.m);return}
+ const s2=e.target.closest("[data-show2]");if(s2){showA(A[+s2.dataset.show2]);return}
+ const sh=e.target.closest("[data-show]");if(sh){showA(A[+sh.dataset.show]);$("fig").scrollIntoView({behavior:"smooth",block:"center"});return}
+ const it=e.target.closest(".it");if(it){showA(A[+it.dataset.i]);return}
+ const hz=e.target.closest("[data-h]");if(hz){showH(hz.dataset.h);return}
+ if(e.target.closest("[data-back]")){sel=null;home();draw();return}
+ const c=e.target.closest(".chip");if(c){filt=c.dataset.f;for(const x of document.querySelectorAll(".chip"))x.setAttribute("aria-pressed",x===c);draw()}
 });
-if(PROFIL[decodeURIComponent(location.hash.slice(1)).toLocaleLowerCase("tr")])save();
-window.addEventListener("hashchange",()=>{if(profilYukle()){save();all()}});
-all();
+document.addEventListener("keydown",e=>{const d=e.target.closest&&e.target.closest(".dot");if(d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showC(CL[+d.dataset.c])}});
+s.addEventListener("mousemove",e=>{const d=e.target.closest(".dot");if(!d){tip.style.opacity=0;return}const a=A[+d.dataset.i];const r=$("fig").getBoundingClientRect();tip.textContent=c.m.length>1?c.m.length+" bayi · "+a.sehir.split(/[ ,(]/)[0]:(a.ad.length>38?a.ad.slice(0,36)+"…":a.ad);tip.style.left=(e.clientX-r.left+12)+"px";tip.style.top=(e.clientY-r.top+56)+"px";tip.style.opacity=1});
+s.addEventListener("mouseleave",()=>{tip.style.opacity=0});
+home();draw();
 }
-
 </script>
 </body>
 </html>
