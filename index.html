@@ -233,7 +233,7 @@ const A=[
  {ad:"Agroleasing ASC",ulke:"Azerbaycan",sehir:"Bakü",tur:"Devlet şirketi, ithalatçı",ne:"Tarım Bakanlığı'na bağlı. Traktör, biçerdöver ve diğer makineleri ithal edip çiftçiye sübvansiyonlu satıyor; tek seferde 3.400'ü aşkın makine aldığı oldu.",et:GEN,tel:"+994 12 425 66 94",mail:"",web:"",adres:"Bakıxanov qəs., B. Bünyadov küç. 12",kaynak:"https://www.trend.az/business/tenders/2905509.html"},
  {ad:"Polyagro",ulke:"Azerbaycan",sehir:"Bakü",tur:"Mühendislik ve taahhüt",ne:"Sulama sistemleri kuran mühendislik firması: pompa, boru, damla sulama ekipmanı alıcısı.",et:["sulama","damla","yağmurlama","pompa","boru"],tel:"+994 50 227 10 05",mail:"",web:"polyagro.az",adres:"115 Heydər Əliyev pr.",kaynak:"https://www.zoominfo.com/c/polyagro/472632842"},
  {ad:"Vara Agricultural Machinery (VAM)",ulke:"Irak",sehir:"Erbil",tur:"İthalatçı, distribütör",ne:"Vara Grubu'nun tarım şirketi (2020). Traktör, biçerdöver, yedek parça ve tarım ekipmanı ithal edip dağıtıyor; Erbil, Süleymaniye ve Bağdat'ta şubeleri var.",et:GEN.concat(["yedek parça","iş makinesi"]),tel:"+964 780 440 1212 (VAM) · +964 750 470 8090 (merkez)",mail:"sales@varamachinery.com",web:"varamachinery.com",adres:"100 Metre Cad., Kerkük kavşağı, Erbil",kaynak:"https://www.varamachinery.com/"},
- {ad:"Guljwan Company",ulke:"Irak",sehir:"Erbil, Duhok, Süleymaniye, Şeyhan, Kerkük",tur:"Distribütör",ne:"Türk markası Hattat traktörlerinin Irak'taki yetkili bayisi (2016-2030). Tarım ekipmanı ve tarım malzemesi toptan-perakende satışı da yapıyor. Türk üreticiyle çalışmaya alışkın.",et:GEN,tel:"+964 750 458 8826",mail:"",web:"guljwan-company.com",adres:"",kaynak:"https://www.guljwan-company.com/"},
+ {ad:"Guljwan Company",ulke:"Irak",dil:"en",sehir:"Erbil, Duhok, Süleymaniye, Şeyhan, Kerkük",tur:"Distribütör",ne:"Türk markası Hattat traktörlerinin Irak'taki yetkili bayisi (2016-2030). Tarım ekipmanı ve tarım malzemesi toptan-perakende satışı da yapıyor. Türk üreticiyle çalışmaya alışkın.",et:GEN,tel:"+964 750 458 8826",mail:"",web:"guljwan-company.com",adres:"",kaynak:"https://www.guljwan-company.com/"},
  {ad:"Agrimatco Iraq",ulke:"Irak",sehir:"Erbil",tur:"Distribütör",ne:"Tarım girdileri ve ekipmanı: sulama, sera ve bitki koruma ürünleri.",et:["sulama","damla","sera","ilaçlama","pompa","tohum","gübre"],tel:"+964 772 266 0989",mail:"agrimatco.kurdistan@agrimatco-me.com",web:"agrimatco-iraq.com",adres:"Ronaki Cad., Erbil",kaynak:"https://www.agrimatco-iraq.com/Contact"}
 ];
 const REH={
@@ -319,15 +319,20 @@ const URUN_CEV={
  "ilaçlama makinesi":{ka:"შესაწამლი აპარატი",az:"dərmanlama maşını",ar:"رشّاشة مبيدات"},
  "hasat makinesi":{ka:"მოსავლის ამღები მანქანა",az:"məhsulyığan maşın",ar:"آلة حصاد"}
 };
+/* İngilizce: Kürdistan bölgesindeki alıcılar için (kayıtta dil:"en") */
+const URUN_EN={"benzinli çapa makinesi":"petrol rotary tiller (motor hoe)","dizel çapa makinesi":"diesel rotary tiller (motor hoe)","çapa makinesi":"rotary tiller (motor hoe)","tarım aletleri":"agricultural implements","traktör":"tractor","yem karma makinesi":"feed mixer","römork":"farm trailer","pulluk":"plough","sulama pompası":"irrigation pump","kurutma makinesi":"dryer","ilaçlama makinesi":"crop sprayer","hasat makinesi":"harvester"};
+for(const k in URUN_EN)URUN_CEV[k].en=URUN_EN[k];
+const dilOf=a=>a.dil||DIL[a.ulke]||"tr";
 const urunDil=(u,dl)=>dl==="tr"?u:(URUN_CEV[low(u)]||{})[dl]||u;
 const MSG={
  tr:(o)=>`Merhaba ${o.alici},\n\nBiz ${o.firma}, ${o.sehir} merkezli bir üreticiyiz. Ürettiklerimiz: ${o.urun}. Ürünlerimizi bölgenizde sizin aracılığınızla satmak istiyoruz. İlgilenirseniz ürün bilgilerimizi ve fiyatlarımızı gönderebiliriz.\n\nİlgilenmiyorsanız bu mesajı yanıtlamanız yeterli.\n\n${o.firma}`,
  ka:(o)=>`გამარჯობა, ${o.alici}!\n\nჩვენ ვართ ${o.firma}, მწარმოებელი კომპანია (${o.sehir}, თურქეთი). ჩვენი პროდუქცია: ${o.urun}. გვსურს ჩვენი პროდუქციის გაყიდვა თქვენს რეგიონში თქვენი მეშვეობით. თუ დაინტერესდებით, გამოგიგზავნით ინფორმაციას პროდუქციისა და ფასების შესახებ.\n\nთუ არ ხართ დაინტერესებული, საკმარისია ამ შეტყობინებას უპასუხოთ.\n\n${o.firma}`,
  az:(o)=>`Salam, ${o.alici}!\n\nBiz ${o.firma}, mərkəzi ${o.sehir} (Türkiyə) şəhərində yerləşən istehsalçı şirkətik. Məhsullarımız: ${o.urun}. Məhsullarımızı bölgənizdə sizin vasitənizlə satmaq istəyirik. Maraqlansanız, məhsullar və qiymətlər barədə məlumat göndərə bilərik.\n\nMaraqlanmırsınızsa, bu mesaja cavab verməyiniz kifayətdir.\n\n${o.firma}`,
+ en:(o)=>`Dear ${o.alici},\n\nWe are ${o.firma}, a manufacturer based in ${o.sehir}, Türkiye. Our products: ${o.urun}. We would like to sell our products in your region through your company. If you are interested, we would be glad to send you product information and prices.\n\nIf you are not interested, a short reply to this message is enough.\n\n${o.firma}`,
  ar:(o)=>`مرحباً ${o.alici}،\n\nنحن ${o.firma}، شركة مصنّعة مقرّها ${o.sehir} (تركيا). منتجاتنا: ${o.urun}. نرغب في بيع منتجاتنا في منطقتكم عن طريقكم. إذا كان لديكم اهتمام، يسعدنا إرسال معلومات المنتجات والأسعار.\n\nإذا لم يكن لديكم اهتمام، يكفي أن تردّوا على هذه الرسالة.\n\n${o.firma}`
 };
 const msgMetin=(a,dl)=>{const f=F();return MSG[dl]({alici:a.ad,firma:f.ad||"[Firma adı]",sehir:f.sehir||"[Şehir]",urun:f.urunler.length?f.urunler.map(u=>urunDil(low(u),dl)).join(dl==="ar"?"، ":", "):"[Ürünler]"})};
-const msgKutu=(a,i)=>{const dl=DIL[a.ulke]||"tr",rtl=dl==="ar";
+const msgKutu=(a,i)=>{const dl=dilOf(a),rtl=dl==="ar";
  return `<div class="msg"><pre lang="${dl}" dir="${rtl?"rtl":"ltr"}">${esc(msgMetin(a,dl))}</pre>${dl==="tr"?"":`<div class="tr"><b>Türkçesi:</b><pre>${esc(msgMetin(a,"tr"))}</pre></div>`}<div class="row"><button class="btn" data-kopya="${i}">Kopyala</button><span class="note" id="kop-${i}" role="status"></span></div>${dl==="tr"?"":'<p class="note">Çeviri otomatik hazırlandı; göndermeden önce dili bilen birine okutmanız iyi olur.</p>'}</div>`};
 const kopyala=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent="Kopyalandı"}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();el.textContent=ok?"Kopyalandı":"Kopyalanamadı, metni seçip kopyalayın"}};
 const none=`<div class="empty">Şu an ürünlerinize ve ülkelerinize uyan açık ilan veya alıcı yok. Başka ülke seçin ya da ürün adını kısaltın. Fırsat Radarı yeni kayıt ekledikçe burada görünür.</div>`;
@@ -385,7 +390,7 @@ document.addEventListener("click",e=>{
  const c=e.target.closest("[data-u]");if(c){const f=F(),u=c.dataset.u;f.urunler=f.urunler.includes(u)?f.urunler.filter(x=>x!==u):[...f.urunler,u];save();all();return}
  const k=e.target.closest("[data-c]");if(k){const f=F(),u=k.dataset.c;f.pazar=f.pazar.includes(u)?f.pazar.filter(x=>x!==u):[...f.pazar,u];save();all();return}
  const g=e.target.closest("[data-msg]");if(g){const i=+g.dataset.msg;acik.has(i)?acik.delete(i):acik.add(i);render();return}
- const kp=e.target.closest("[data-kopya]");if(kp){const i=+kp.dataset.kopya,a=A[i];kopyala(msgMetin(a,DIL[a.ulke]||"tr"),$("kop-"+i));return}
+ const kp=e.target.closest("[data-kopya]");if(kp){const i=+kp.dataset.kopya,a=A[i];kopyala(msgMetin(a,dilOf(a)),$("kop-"+i));return}
  const m=e.target.closest("[data-m]");if(m){mod=m.dataset.m;render();return}
  const b=e.target.closest("[data-go]");if(b){tab=b.dataset.go;render();$("pane").scrollIntoView({behavior:"smooth",block:"start"});return}
  const t=e.target.closest(".tab");if(t){tab=t.id.slice(4);render()}
