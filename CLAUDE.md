@@ -9,7 +9,7 @@ Sayfa **firmanın kullanacağı** sayfadır. Proje sahibinin (Bensu) e-posta gö
 
 ## Dosyalar
 - `index.html` — Bull Tornado sayfası; tüm sayfa tek dosyada (HTML + CSS + JS). Harici bağımlılık yok, sadece Google Fonts.
-- `demirbas/index.html` — Demirbaş Tarım sayfası (aynı tasarım; atomizör, hasat platformu, telli terbiye/dolu filesi). Meyve bölgeleri (Malatya, Isparta, Niğde, Karaman, Antalya, Çukurova) + Gürcistan, Azerbaycan, Irak. Ek olarak: sekmeler (Bayiler / Doğrudan alıcılar = kooperatifler, `k:1` / Piyasa takibi), mesaj dili seçimi (Rusça dahil), mailto/WhatsApp/arama ile tek tıkla gönderme ve tarayıcıda saklanan bayi durumu (Yazıldı / Cevap geldi / Görüşme-teklif). Ücretsiz deneme: 9 Ocak 2027. Sitelerindeki sayaçlar (72 bin vb.) tutarsız olduğu için kullanılmıyor.
+- `demirbas/index.html` — Demirbaş Tarım sayfası (aynı tasarım; atomizör, hasat platformu, telli terbiye/dolu filesi). Meyve bölgeleri (Malatya, Isparta, Niğde, Karaman, Antalya, Çukurova) + Gürcistan, Azerbaycan, Irak. Ek olarak: sekmeler (Bayiler / Doğrudan alıcılar = kooperatifler, `k:1` / Piyasa takibi), mesaj dili seçimi (Rusça dahil), mailto/WhatsApp/arama ile tek tıkla gönderme ve tarayıcıda saklanan bayi durumu (Yazıldı / Cevap geldi / Görüşme-teklif). Üst barda "İlk ay ücretsiz" yazar (tarih yok). Sitelerindeki sayaçlar (72 bin vb.) tutarsız olduğu için kullanılmıyor.
 - Veri, son `<script>` bloğunun başında:
   - `A` — alıcılar ve bayiler: `ad, ulke, bolge, tur, sehir, ne, marka, tel, mail, kaynak, ll:[boylam,enlem], dil` (dil: tr/ka/en/ar)
   - `F` — firma profili (ad, şehir, fabrika konumu, ürünler)
