@@ -8,7 +8,8 @@ Sayfa **firmanın kullanacağı** sayfadır. Proje sahibinin (Bensu) e-posta gö
 İlk müşteri adayı: **Bull Tornado (Tornado Tarım Makineleri)**, Seyhan/Adana — benzinli ve dizel çapa makinesi üreticisi, Türkiye genelinde yeni bayi arıyor. Ücretsiz deneme: 8 Ocak 2027'ye kadar.
 
 ## Dosyalar
-- `index.html` — tüm sayfa tek dosyada (HTML + CSS + JS). Harici bağımlılık yok, sadece Google Fonts.
+- `index.html` — Bull Tornado sayfası; tüm sayfa tek dosyada (HTML + CSS + JS). Harici bağımlılık yok, sadece Google Fonts.
+- `demirbas/index.html` — Demirbaş Tarım sayfası (aynı tasarım; atomizör, hasat platformu, telli terbiye/dolu filesi). Meyve bölgeleri (Malatya, Isparta, Niğde, Karaman, Antalya, Çukurova) + Gürcistan, Azerbaycan, Irak. Ek olarak: mailto/WhatsApp ile tek tıkla gönderme ve tarayıcıda saklanan bayi durumu (Yazıldı / Cevap geldi / Görüşme-teklif). Ücretsiz deneme: 9 Ocak 2027.
 - Veri, son `<script>` bloğunun başında:
   - `A` — alıcılar ve bayiler: `ad, ulke, bolge, tur, sehir, ne, marka, tel, mail, kaynak, ll:[boylam,enlem], dil` (dil: tr/ka/en/ar)
   - `F` — firma profili (ad, şehir, fabrika konumu, ürünler)
