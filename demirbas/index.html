@@ -311,7 +311,7 @@ const DK="c360-demirbas-durum";let DUR={};try{DUR=JSON.parse(localStorage.getIte
 const durKaydet=()=>{try{localStorage.setItem(DK,JSON.stringify(DUR))}catch(e){}};
 const DURAD={yazildi:"Yazıldı",cevap:"Cevap geldi",olumlu:"Görüşme/teklif"};
 const rozet=i=>DUR[i]?`<span class="t g" style="margin-left:6px">${DURAD[DUR[i]]}</span>`:"";
-const ozet=()=>{const n=Object.keys(DUR).length,c=Object.values(DUR).filter(v=>v!=="yazildi").length;$("takip").textContent=n?`${n} kayda ulaştınız · ${c} cevap`:"Henüz kimseye ulaşılmadı. "Yazıldı" diye işaretlediğiniz kayıtlar burada sayılır."};
+const ozet=()=>{const n=Object.keys(DUR).length,c=Object.values(DUR).filter(v=>v!=="yazildi").length;$("takip").textContent=n?`${n} kayda ulaştınız · ${c} cevap`:"Henüz kimseye ulaşılmadı. “Yazıldı” diye işaretlediğiniz kayıtlar burada sayılır."};
 const mobil=t=>{const r=t.split(" · ").map(x=>x.replace(/\(.*?\)/g,"").replace(/[^\d+]/g,""));return r.find(x=>/^\+905\d{9}$/.test(x)||/^\+9955\d{8}$/.test(x)||/^\+9647\d{9}$/.test(x)||/^\+994(50|51|55|70|77|99|10)\d{7}$/.test(x))};
 const indir=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  const rows=[["Tür","Ad","Ülke","Bölge","Şehir","Marka / tür","Telefon","E-posta","Durum","Kaynak"]].concat(A.map((a,i)=>[a.k?"Doğrudan alıcı":"Bayi",a.ad,a.ulke,a.bolge,a.sehir,a.marka||a.tur,a.tel,a.mail,DUR[i]?DURAD[DUR[i]]:"",a.kaynak]));
