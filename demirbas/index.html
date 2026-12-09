@@ -61,8 +61,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--wheat);outline-offs
     <div class="for">Firmaya özel fırsat haritası · <b>Demirbaş Tarım</b> · <span id="today"></span></div>
   </div>
   <div class="head">
-    <h1>Atomizör, hasat platformu ve dolu filesi için alıcılar ve pazar nabzı</h1>
-    <p>Türkiye, Gürcistan, Azerbaycan ve Irak'ta ürünlerinizi kim alır, kim satar, hangi fiyata ve ne zaman? Mor noktalar doğrudan alıcı özel şirketler, sarılar bayiler, maviler kooperatifler. Aşağıda her hafta güncellenen pazar nabzı var.</p>
+    <h1>Atomizör, hasat platformu ve dolu filesi için alıcılar</h1>
+    <p>Türkiye, Gürcistan, Azerbaycan ve Irak'ta ürünlerinizi kim alır, kim satar, hangi fiyata ve ne zaman? Mor noktalar doğrudan alıcı özel şirketler, sarılar bayiler, maviler kooperatifler. Listeler her hafta güncellenir.</p>
   </div>
   <div class="stage">
     <div class="mapbox">
@@ -140,7 +140,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--wheat);outline-offs
       <div><h2>Kime yazacaksınız?</h2><p class="note" id="takip" style="margin:6px 0 0;font-weight:600"></p></div>
       <p class="note">Satıra tıklayınca haritada yeri açılır. "Mesaj"a basınca hazır mesajı e-postayla ya da WhatsApp'tan tek tıkla gönderebilirsiniz; kime yazdığınızı sayfa sizin için işaretler. </p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Liste"><button class="tab" role="tab" data-tab="nabiz" aria-selected="true">Pazar nabzı</button><button class="tab" role="tab" data-tab="ozel" aria-selected="false">Özel alıcılar <span id="no"></span></button><button class="tab" role="tab" data-tab="bayi" aria-selected="false">Bayiler <span id="nb"></span></button><button class="tab" role="tab" data-tab="alici" aria-selected="false">Kooperatifler <span id="nk"></span></button><button class="tab" id="xls" style="margin-left:auto;background:var(--wheat);border-color:var(--wheat);color:#2a1d00">Excel'e indir</button></div>
+    <div class="tabs" role="tablist" aria-label="Liste"><button class="tab" role="tab" data-tab="ozel" aria-selected="true">Özel alıcılar <span id="no"></span></button><button class="tab" role="tab" data-tab="bayi" aria-selected="false">Bayiler <span id="nb"></span></button><button class="tab" role="tab" data-tab="alici" aria-selected="false">Kooperatifler <span id="nk"></span></button><button class="tab" id="xls" style="margin-left:auto;background:var(--wheat);border-color:var(--wheat);color:#2a1d00">Excel'e indir</button></div>
     <p class="note" id="tabnote" style="margin:0 0 14px"></p>
     <div class="groups" id="groups"></div>
   </div>
@@ -282,7 +282,7 @@ const showC=c=>{if(c.m.length===1){showA(A[c.m[0]]);return}sel=null;const l=c.m.
 const showH=id=>{sel=null;const h=live.find(x=>x.id===id);if(h)$("panel").innerHTML=hibeHTML(h)+`<div class="row">${live.filter(x=>x.id!==id).map(x=>`<button class="btn ghost" data-h="${x.id}">${esc(x.ad)} →</button>`).join("")}</div>`;draw()};
 
 const ORD=["Çukurova ve Hatay","Malatya","Göller Bölgesi ve Niğde","Antalya","Gaziantep ve Kahramanmaraş","Gürcistan","Azerbaycan","Irak"];
-let TAB="nabiz";
+let TAB="ozel";
 const ORDK=["Malatya (kayısı)","Adana (narenciye)","Isparta (elma)","Niğde (elma)"];
 const NOT={nabiz:"Rakip fiyatları, talep sinyalleri, satış takvimi ve ilan sitelerinde canlı arama. Her hafta güncellenir.",ozel:"Makineyi doğrudan satın alabilecek ya da sizin ürününüzü kendi müşterilerine satabilecek özel şirketler. Her biri haberlerde veya kendi sitesinde görünen gerçek bir yatırıma dayanıyor.",bayi:"Ürünlerinizi kendi müşterilerine satacak traktör ve tarım makinesi bayileri. Atomizörleriniz traktörle çekildiği için traktör bayileri doğal satış noktası. Bilgiler üreticilerin resmi bayi listelerinden ve herkese açık rehberlerden alındı.",alici:"Ortakları için toplu alım yapabilecek kooperatifler. Bilgiler Tarım Bakanlığı üretici örgütü kayıtlarını yayımlayan herkese açık rehberden alındı; aramadan önce teyit edin. Malatya ve Adana'dakiler TARDİP %90 hibe illerinde.",piyasa:"Takip ettiğimiz destekler, kaynaklar ve bu hafta eklenenler. Her hafta güncellenir."};
 const satir=a=>`<div class="it" data-i="${A.indexOf(a)}"><div><b>${esc(a.ad)}</b>${rozet(A.indexOf(a))}<small>${esc(a.sehir)}${a.marka?" · "+esc(a.marka)+" bayisi":(a.k||a.o)?" · "+esc(a.tur):""}</small><small>${esc(a.tel.split(" · ")[0])}${a.mail?" · "+esc(a.mail):""}</small></div><div class="act"><button class="sm" data-show="${A.indexOf(a)}">Haritada</button><button class="sm y" data-m="${A.indexOf(a)}">Mesaj</button></div></div>`;
