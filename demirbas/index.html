@@ -53,6 +53,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--wheat);outline-offs
 .chips{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;right:12px}
 .chip{min-height:38px;padding:6px 13px;border-radius:99px;border:1px solid #2f5a3e;background:rgba(8,26,16,.82);color:#d6e4da;font-size:14px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--wheat);border-color:var(--wheat);color:#2a1d00}
+.uzak{position:absolute;right:12px;bottom:10px;z-index:2;background:rgba(8,26,16,.88);border:1px solid #2f5a3e;border-radius:10px;padding:7px 10px;font-size:12.5px;color:#b9cdbf;max-width:min(320px,60%)}.uzak b{display:block;color:#fff;font-size:12.5px;margin-bottom:4px}.uzak button{min-height:32px;margin:2px 4px 0 0;padding:4px 10px;border-radius:99px;border:1px solid #2f5a3e;background:#10291b;color:#f2b630;font-size:12.5px;font-weight:700;cursor:pointer}@media(max-width:620px){.uzak{bottom:70px;right:8px;max-width:70%;padding:5px 8px}}
 .legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#b9cdbf;z-index:2;background:rgba(8,26,16,.78);padding:6px 10px;border-radius:10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .tip{position:absolute;pointer-events:none;background:#fff;color:#13201a;font-size:13px;font-weight:600;padding:5px 9px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.35);transform:translate(-50%,-130%);white-space:nowrap;opacity:0;transition:opacity .12s;z-index:3}
@@ -85,6 +86,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--wheat);outline-offs
       </div>
       <div class="fig" id="fig"><svg id="map" role="img" aria-label="Bayi ve fırsat haritası"></svg></div>
       <div class="tip" id="tip"></div>
+      <div class="uzak" id="uzak" hidden></div>
       <div class="legend"><span><i style="background:var(--coral)"></i>Fabrikanız</span><span><i style="background:var(--wheat)"></i>Bayi</span><span><i style="background:#c792ff"></i>Özel alıcı</span><span><i style="background:#6fc3ff"></i>Kooperatif</span><span><i style="background:#5fd08a;opacity:.6"></i>Açık destek bölgesi</span></div>
     </div>
 
@@ -149,7 +151,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--wheat);outline-offs
       <div><h2>Kime yazacaksınız?</h2><p class="note" id="takip" style="margin:6px 0 0;font-weight:600"></p></div>
       <p class="note">Satıra tıklayınca haritada yeri açılır. "Mesaj"a basınca hazır mesajı e-postayla ya da WhatsApp'tan tek tıkla gönderebilirsiniz; yazdıktan ya da aradıktan sonra aynı pencereden "Görüşme ekle" ile not düşün; tüm görüşmeler "Görüşmeler" sekmesinde toplanır. </p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Liste"><button class="tab" role="tab" data-tab="ozel" aria-selected="true">Özel alıcılar <span id="no"></span></button><button class="tab" role="tab" data-tab="bayi" aria-selected="false">Bayiler <span id="nb"></span></button><button class="tab" role="tab" data-tab="alici" aria-selected="false">Kooperatifler <span id="nk"></span></button><button class="tab" role="tab" data-tab="gor" aria-selected="false">Görüşmeler <span id="ng"></span></button><button class="tab" role="tab" data-tab="pazar" aria-selected="false">Dünya pazarı</button><button class="tab" id="xls" style="margin-left:auto;background:var(--wheat);border-color:var(--wheat);color:#2a1d00">Excel'e indir</button></div>
+    <div class="tabs" role="tablist" aria-label="Liste"><button class="tab" role="tab" data-tab="ozel" aria-selected="true">Özel alıcılar <span id="no"></span></button><button class="tab" role="tab" data-tab="bayi" aria-selected="false">Bayiler <span id="nb"></span></button><button class="tab" role="tab" data-tab="alici" aria-selected="false">Kooperatifler <span id="nk"></span></button><button class="tab" role="tab" data-tab="gor" aria-selected="false">Görüşmeler <span id="ng"></span></button><button class="tab" role="tab" data-tab="pazar" aria-selected="false">Dünya pazarı</button><button class="tab" id="xls" style="margin-left:auto;background:var(--wheat);border-color:var(--wheat);color:#2a1d00">Excel'e indir (CSV)</button></div>
     <p class="note" id="tabnote" style="margin:0 0 14px"></p>
     <div class="groups" id="groups"></div>
   </div>
@@ -274,7 +276,7 @@ const araOk=a=>!QQ||norm([a.ad,a.sehir,a.tur,a.marka,a.bolge,a.ulke,a.ne].join("
 const gor=a=>katOk(a)&&araOk(a);
 const vis=a=>gor(a)&&(filt==="hepsi"||(filt==="alici"?a.o:a.ulke===filt));
 const s=$("map"),fig=$("fig"),tip=$("tip");
-let P=null,CL=[];
+let P=null,CL=[],UZ={};
 const draw=()=>{
  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
  const narrow=W<620;
@@ -299,6 +301,9 @@ const draw=()=>{
   g+=`<g class="dot ${on?"sel":""}" data-c="${j}" tabindex="0" role="button" aria-label="${esc(one?a.ad:c.m.length+" kayıt: "+a.sehir)}"><circle class="halo" cx="${c.x}" cy="${c.y}" r="${rr}" fill="${col}" style="animation-delay:${(j%7)*.33}s"/><circle class="core" cx="${c.x}" cy="${c.y}" r="${rr}" fill="${col}" stroke="#0b2216" stroke-width="1.5"/>${one?"":`<text x="${c.x}" y="${c.y+4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#2a1d00" font-family="Inter" pointer-events="none">${c.m.length}</text>`}<circle cx="${c.x}" cy="${c.y}" r="${Math.max(rr,13)}" fill="transparent"/></g>`});
  g+=`<g><circle cx="${hx}" cy="${hy}" r="15" fill="#ff7a59" fill-opacity=".25"/><circle cx="${hx}" cy="${hy}" r="7.5" fill="#ff7a59" stroke="#fff" stroke-width="2"/><text x="${hx-12}" y="${hy+26}" fill="#ffd3c6" font-size="${fs}" font-weight="700" font-family="Inter" paint-order="stroke" stroke="#0b2216" stroke-width="3">Fabrikanız</text></g>`;
  s.innerHTML=g;
+ const OFF={};A.forEach((a,i)=>{if(!vis(a))return;const[x,y]=P(...a.ll);if(x<0||x>W||y<0||y>H)(OFF[a.ulke]=OFF[a.ulke]||[]).push(i)});
+ const uz=$("uzak"),ks=Object.keys(OFF);uz.hidden=!ks.length;
+ uz.innerHTML=ks.length?`<b>Haritanın dışında kalanlar</b>${ks.map(u=>`<button data-uzak="${esc(u)}">${esc(u)} · ${OFF[u].length}</button>`).join("")}`:"";UZ=OFF;
 };
 const ro=new ResizeObserver(draw);ro.observe(fig);
 const kalan=d=>{const ms=d-now;return{g:Math.floor(ms/864e5),s:Math.floor(ms/36e5)%24}};
@@ -426,7 +431,7 @@ const PAZARHTML=()=>{const say=u=>A.filter(a=>a.ulke===u&&katOk(a)).length,ula=u
 <p class="note" style="margin-top:0;grid-column:1/-1">Türkiye (iç pazar): elma üretimi 4,42 milyon ton (dünyada 3.), listemizde ${tr} kayıt. "Potansiyel" sütunu bahçe yatırımı, devlet desteği, Türkiye'ye yakınlık ve ödeme riskine göre bizim değerlendirmemizdir. "Kontrol edilmeli" yazan rakamlar henüz doğrulanmadı. Elma rakamları FAOSTAT 2024 ve ülke kaynaklarından.</p>`};
 const GORHTML=()=>{const l=[...LOG].map((g,j)=>({...g,j})).filter(g=>!QQ||norm(kayitAd(g)+" "+g.not+" "+g.kanal).includes(QQ)).sort((x,y)=>y.tarih.localeCompare(x.tarih)||y.j-x.j);
  const say=Object.keys(SONUC).map(k=>`<span class="t" style="margin-right:6px">${SONUC[k]}: ${LOG.filter(g=>g.sonuc===k).length}</span>`).join("");
- return `<section class="grp" style="grid-column:1/-1"><h3>Tüm görüşmeler<span>${LOG.length} kayıt</span></h3><div style="padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)">${say}<button class="sm" id="gxls" style="margin-left:auto;background:var(--wheat);border-color:var(--wheat);color:#2a1d00">Görüşmeleri Excel'e indir</button></div>${l.length?l.map(g=>`<div class="it"><div><b>${esc(kayitAd(g))}</b> <span class="t" style="margin-left:6px">${esc(SONUC[g.sonuc]||"")}</span><small>${trTarih(g.tarih)} · ${esc(g.kanal)}${g.kisi?" · "+esc(g.kisi):""}${A[g.i]?" · "+esc(A[g.i].ulke):""}</small>${g.not?`<small style="color:var(--ink);white-space:pre-wrap">${esc(g.not)}</small>`:""}</div><div class="row" style="margin:0"><button class="sm" data-m="${g.i}">Aç</button><button class="sm" data-gsil="${g.j}" aria-label="Sil">Sil</button></div></div>`).join(""):`<p class="note" style="padding:14px;margin:0">${QQ?"Aramanıza uyan görüşme yok.":"Henüz görüşme kaydı yok. Bir kaydın \"Mesaj\" penceresinde \"Görüşme ekle\" bölümünden e-posta, telefon veya WhatsApp görüşmelerinizi not edebilirsiniz; hepsi burada toplanır ve tek tıkla Excel olarak yöneticinize verilir."}</p>`}</section><p class="note" style="margin-top:0;grid-column:1/-1">Kayıtlar bu bilgisayarın tarayıcısında saklanır. Birden fazla kişinin aynı listeyi ortak görmesi için hesaplı sürüme (veritabanı) geçmek gerekir.</p>`};
+ return `<section class="grp" style="grid-column:1/-1"><h3>Tüm görüşmeler<span>${LOG.length} kayıt</span></h3><div style="padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)">${say}<button class="sm" id="gxls" style="margin-left:auto;background:var(--wheat);border-color:var(--wheat);color:#2a1d00">Görüşmeleri Excel'e indir (CSV)</button></div>${l.length?l.map(g=>`<div class="it"><div><b>${esc(kayitAd(g))}</b> <span class="t" style="margin-left:6px">${esc(SONUC[g.sonuc]||"")}</span><small>${trTarih(g.tarih)} · ${esc(g.kanal)}${g.kisi?" · "+esc(g.kisi):""}${A[g.i]?" · "+esc(A[g.i].ulke):""}</small>${g.not?`<small style="color:var(--ink);white-space:pre-wrap">${esc(g.not)}</small>`:""}</div><div class="row" style="margin:0"><button class="sm" data-m="${g.i}">Aç</button><button class="sm" data-gsil="${g.j}" aria-label="Sil">Sil</button></div></div>`).join(""):`<p class="note" style="padding:14px;margin:0">${QQ?"Aramanıza uyan görüşme yok.":"Henüz görüşme kaydı yok. Bir kaydın \"Mesaj\" penceresinde \"Görüşme ekle\" bölümünden e-posta, telefon veya WhatsApp görüşmelerinizi not edebilirsiniz; hepsi burada toplanır ve tek tıkla Excel olarak yöneticinize verilir."}</p>`}</section><p class="note" style="margin-top:0;grid-column:1/-1">Kayıtlar bu bilgisayarın tarayıcısında saklanır. Birden fazla kişinin aynı listeyi ortak görmesi için hesaplı sürüme (veritabanı) geçmek gerekir.</p>`};
 const gindir=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  const rows=[["Tarih","Firma","Ülke","Tür","Kanal","Görüşülen kişi","Not","Sonuç","Telefon","E-posta"]].concat([...LOG].sort((x,y)=>x.tarih.localeCompare(y.tarih)).map(g=>{const a=A[g.i]||{};return [trTarih(g.tarih),kayitAd(g),a.ulke,a.ad?TAD[TIP(a)]:"",g.kanal,g.kisi,g.not,SONUC[g.sonuc],a.tel,a.mail]}));
  const csv="\ufeff"+rows.map(r=>r.map(q).join(";")).join("\r\n");
@@ -447,6 +452,7 @@ const openMsg=(i,dl)=>{const a=A[i];dl=dl||(a.k?"tr":a.dil);$("dt").textContent=
 $("dx").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 document.addEventListener("click",e=>{
+ const uzb=e.target.closest("[data-uzak]");if(uzb){const l=UZ[uzb.dataset.uzak]||[];if(l.length===1)showA(A[l[0]]);else if(l.length)showC({m:l});return}
  const lg=e.target.closest("[data-lang]");if(lg){openMsg(+lg.dataset.li,lg.dataset.lang);return}
  if(e.target.closest("#xls")){indir();return}
  if(e.target.closest("#gxls")){gindir();return}
